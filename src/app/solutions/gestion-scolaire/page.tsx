@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import GestionScolairePageClient from './GestionScolairePageClient';
+import Breadcrumbs from '@/components/Breadcrumbs';
 
 const pageUrl = 'https://alteractweb.com/solutions/gestion-scolaire';
 
@@ -59,7 +60,7 @@ export default function GestionScolairePage() {
           __html: JSON.stringify(softwareSchema),
         }}
       />
-      <GestionScolairePageClient />
+      <GestionScolairePageClient breadcrumbs={<Breadcrumbs pathname="/solutions/gestion-scolaire" />} />
     </>
   );
 }

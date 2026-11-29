@@ -5,14 +5,14 @@ const pageUrl =
   'https://alteractweb.com/solutions-digitales/site-ecommerce';
 
 export const metadata: Metadata = {
-  title: "Création site e-commerce Côte d’Ivoire | AlteractWeb",
+  title: "Création site e-commerce à Abidjan | AlteractWeb",
   description:
-    "Création de sites e-commerce en Côte d’Ivoire : boutique en ligne, Mobile Money, paiement, commandes, livraison et SEO avec AlteractWeb.",
+    "Création de boutiques en ligne à Abidjan et en Côte d’Ivoire : boutique en ligne, Mobile Money, paiement, commandes, livraison et SEO avec AlteractWeb.",
   alternates: {
     canonical: pageUrl,
   },
   openGraph: {
-    title: "Création de site e-commerce en Côte d’Ivoire | AlteractWeb",
+    title: "Création de site e-commerce à Abidjan | AlteractWeb",
     description:
       "Créez une boutique en ligne rapide et rassurante avec catalogue, paiement, Mobile Money, gestion des commandes et livraison.",
     url: pageUrl,
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Création de site e-commerce en Côte d’Ivoire | AlteractWeb",
+    title: "Création de site e-commerce à Abidjan | AlteractWeb",
     description:
       "Boutique en ligne sur mesure, Mobile Money, commandes, livraison et référencement naturel.",
   },
@@ -32,7 +32,7 @@ const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   '@id': `${pageUrl}#service`,
-  name: "Création de site e-commerce en Côte d’Ivoire",
+  name: "Création de site e-commerce à Abidjan",
   alternateName: [
     'Création de boutique en ligne',
     'Création de site marchand',
@@ -42,10 +42,11 @@ const serviceSchema = {
   url: pageUrl,
   description:
     "AlteractWeb conçoit des sites e-commerce et boutiques en ligne en Côte d’Ivoire avec catalogue, paiement en ligne, Mobile Money, gestion des commandes, livraison et optimisation SEO.",
-  areaServed: {
-    '@type': 'Country',
-    name: "Côte d’Ivoire",
-  },
+  areaServed: [
+    { '@type': 'City', name: 'Abidjan' },
+    { '@type': 'City', name: 'Grand-Bassam' },
+    { '@type': 'Country', name: "Côte d’Ivoire" },
+  ],
   provider: {
     '@type': 'Organization',
     '@id': 'https://alteractweb.com/#organization',

@@ -1,306 +1,104 @@
+// Page service auberge et City Tours
 'use client';
 
-import { useEffect, useRef } from 'react';
-import Link from 'next/link';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import AubergeCityToursHero from './AubergeCityToursHero';
+import AubergeCityToursJourney from './AubergeCityToursJourney';
+import boardStyles from './AubergeBoards.module.css';
+import offerStyles from './AubergeOffers.module.css';
+import AtelierFinalCTA from '@/components/AtelierFinalCTA';
+import placeholder from './AubergeImagePlaceholder.module.css';
 import {
-  ArrowRight,
-  BedDouble,
+  ArrowUpRight,
   CalendarDays,
   Camera,
   CheckCircle2,
-  ChevronRight,
-  Compass,
-  CreditCard,
   Globe2,
-  Images,
+  BedDouble,
+  Compass,
   LayoutDashboard,
-  MapPin,
   MessageCircle,
+  ClipboardList,
+  PencilRuler,
+  Code2,
+  Send,
   Search,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 
-gsap.registerPlugin(ScrollTrigger);
+
 
 const whatsappHref =
-  'https://wa.me/2250714074124?text=Bonjour%2C%20je%20souhaite%20%C3%A9changer%20sur%20la%20cr%C3%A9ation%20d%27un%20site%20web%20pour%20mon%20auberge%20ou%20mon%20activit%C3%A9%20touristique.';
-
-const presentationPoints = [
-  'Présentez vos chambres, équipements et services',
-  'Mettez en avant vos circuits, excursions et expériences locales',
-  'Affichez clairement les horaires, tarifs et points de départ',
-  'Facilitez les réservations directes, 24 h/24',
-  'Proposez le paiement par Mobile Money ou carte bancaire',
-  'Touchez une clientèle locale et internationale grâce au SEO',
-];
-
-const features = [
-  {
-    icon: CalendarDays,
-    title: 'Réservation intégrée',
-    description: 'Permettez de réserver une chambre, un circuit ou une activité depuis tous les écrans.',
-  },
-  {
-    icon: BedDouble,
-    title: 'Chambres & services',
-    description: 'Présentez vos hébergements, équipements, disponibilités et informations pratiques.',
-  },
-  {
-    icon: Compass,
-    title: 'Circuits & expériences',
-    description: 'Valorisez chaque tour avec son programme, ses horaires, son tarif et son point de départ.',
-  },
-  {
-    icon: CreditCard,
-    title: 'Paiement sécurisé',
-    description: 'Simplifiez la conversion avec des moyens de paiement adaptés, dont Mobile Money et cartes.',
-  },
-  {
-    icon: Images,
-    title: 'Galerie immersive',
-    description: 'Faites voyager vos visiteurs grâce à des photos et vidéos authentiques et bien présentées.',
-  },
-  {
-    icon: Search,
-    title: 'SEO touristique local',
-    description: 'Positionnez vos hébergements et activités sur les recherches pertinentes en Côte d’Ivoire.',
-  },
-];
+  'https://wa.me/2250714074124?text=Bonjour%2C%20je%20souhaite%20%C3%A9changer%20sur%20la%20cr%C3%A9ation%20d%27un%20site%20web%20pour%20mon%20auberge%20ou%20mes%20City%20Tours.';
 
 const benefits = [
-  {
-    number: '01',
-    icon: Search,
-    title: 'Gagner en visibilité',
-    description: 'Attirez de nouveaux voyageurs avec un site rapide et un référencement naturel structuré.',
-  },
-  {
-    number: '02',
-    icon: Camera,
-    title: 'Mettre en valeur',
-    description: 'Présentez vos atouts avec des images inspirantes et des descriptions attractives.',
-  },
-  {
-    number: '03',
-    icon: CalendarDays,
-    title: 'Simplifier les réservations',
-    description: 'Proposez une expérience de réservation claire, rapide et synchronisable avec votre agenda.',
-  },
-  {
-    number: '04',
-    icon: Sparkles,
-    title: 'Renforcer votre image',
-    description: 'Affirmez une identité cohérente qui reflète l’esprit de votre établissement ou de vos tours.',
-  },
+  { number: '01', icon: Search, title: 'Gagner en visibilité', description: 'Faites découvrir vos hébergements et circuits aux personnes qui préparent un voyage à Abidjan, Grand-Bassam ou ailleurs en Côte d’Ivoire.' },
+  { number: '02', icon: Camera, title: 'Donner envie de partir', description: 'Montrez votre auberge, vos itinéraires et les expériences locales avec des contenus qui inspirent.' },
+  { number: '03', icon: CalendarDays, title: 'Faciliter les demandes', description: 'Simplifiez la demande de chambre, de visite guidée ou d’excursion depuis un téléphone.' },
+  { number: '04', icon: Sparkles, title: 'Inspirer confiance', description: 'Présentez clairement le déroulement, les tarifs et les informations utiles avant le départ.' },
 ];
 
 const offers = [
-  {
-    name: 'Auberge',
-    audience: 'Auberges, maisons d’hôtes et hébergements indépendants',
-    items: [
-      'Présentation des chambres avec photos et descriptions',
-      'Mise en avant des services et équipements',
-      'Formulaire et module de réservation',
-      'Synchronisation avec Google Calendar',
-      'Contact, localisation Google Maps et SEO local',
-      'Connexion à Instagram, Facebook et WhatsApp',
-    ],
-  },
-  {
-    name: 'City Tours',
-    audience: 'City Tours, excursions, guides touristiques et expériences locales',
-    items: [
-      'Présentation des circuits et expériences',
-      'Horaires, tarifs et points de départ',
-      'Listing des tours et animations touristiques',
-      'Formulaire de réservation de tour ou d’activité',
-      'Synchronisation avec Google Calendar',
-      'Localisation des parcours et SEO local',
-    ],
-    featured: true,
-  },
-  {
-    name: 'Premium',
-    audience: 'Établissements et opérateurs souhaitant maximiser leurs réservations',
-    items: [
-      'Création ou refonte complète du site',
-      'Design premium et identité visuelle renforcée',
-      'Photos et vidéos professionnelles',
-      'Réservation et paiement en ligne',
-      'Mise en avant complète des services et activités',
-      'SEO local et connexion aux réseaux sociaux',
-    ],
-  },
+  { name: 'Auberge', audience: 'Auberges, maisons d’hôtes et hébergements indépendants', items: ['Site responsive à l’image de votre adresse', 'Présentation des chambres et équipements', 'Galerie, tarifs et informations pratiques', 'Demande de réservation ou de disponibilité', 'Localisation, SEO local et contact WhatsApp', 'Liens vers vos réseaux sociaux'] },
+  { name: 'City Tours', audience: 'Guides, organisateurs de visites et excursions locales', items: ['Pages pour chaque circuit ou expérience', 'Programme, durée, tarifs et points de départ', 'Galerie des destinations et activités', 'Demande de réservation de visite', 'Contenus optimisés pour vos destinations', 'Contact direct depuis le mobile'], featured: true },
+  { name: 'Séjours & expériences', audience: 'Opérateurs réunissant hébergement et excursions', items: ['Présentation intégrée des chambres et circuits', 'Parcours de réservation selon votre organisation', 'Programmes combinés et itinéraires', 'Paiement en ligne en option selon vos outils', 'Expérience multilingue en option', 'Architecture évolutive et accompagnement renforcé'] },
 ];
 
 const processSteps = [
-  { title: 'Immersion', description: 'Nous découvrons votre offre, vos voyageurs et vos objectifs.' },
-  { title: 'Conception', description: 'Nous structurons vos contenus et créons une interface à votre image.' },
-  { title: 'Développement', description: 'Nous intégrons réservation, responsive, performance et SEO.' },
-  { title: 'Mise en ligne', description: 'Nous testons, déployons et vous accompagnons dans la prise en main.' },
+  {
+    title: 'Immersion',
+    description: 'Nous découvrons vos hébergements, vos circuits et votre clientèle.',
+  },
+  {
+    title: 'Conception',
+    description: 'Nous structurons vos séjours et expériences dans un parcours clair.',
+  },
+  {
+    title: 'Développement',
+    description: 'Nous intégrons les fonctionnalités, le responsive et les optimisations SEO.',
+  },
+  {
+    title: 'Mise en ligne',
+    description: 'Nous testons, déployons et vous accompagnons dans la prise en main.',
+  },
 ];
 
 export default function AubergeCityToursPageClient() {
-  const scrollContainerRef = useRef<HTMLElement>(null);
-  const panelsRef = useRef<HTMLDivElement[]>([]);
-
-  useEffect(() => {
-    const scrollContainer = scrollContainerRef.current;
-    const panels = panelsRef.current.filter(
-      (panel): panel is HTMLDivElement => Boolean(panel),
-    );
-
-    if (!scrollContainer || panels.length < 2) return;
-
-    const media = gsap.matchMedia();
-    media.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
-      gsap.to(panels, {
-        xPercent: -100 * (panels.length - 1),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: scrollContainer,
-          start: 'top top',
-          end: () => `+=${scrollContainer.offsetWidth}`,
-          pin: true,
-          scrub: 1,
-          snap: 1 / (panels.length - 1),
-          invalidateOnRefresh: true,
-        },
-      });
-    });
-
-    ScrollTrigger.refresh();
-    return () => media.revert();
-  }, []);
-
   return (
     <main className="overflow-x-hidden bg-white text-brand-dark dark:bg-brand-dark dark:text-white">
-      {/* HERO VIDÉO */}
-      <section className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden px-4 py-24 sm:py-28 lg:py-32">
-        <video
-          className="absolute inset-0 h-full w-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-        >
-          <source src="/videos/auberge-intro-webm.webm" type="video/webm" />
-        </video>
-        <div className="absolute inset-0 bg-black/60" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-brand-primary/20" />
+      <AubergeCityToursHero whatsappHref={whatsappHref} />
 
-        <div className="container relative z-10 mx-auto max-w-6xl">
-          <div className="max-w-4xl">
-            <span className="inline-flex rounded-full border border-white/25 bg-white/10 px-4 py-2 font-kanit text-xs font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
-              Auberges & City Tours en Côte d’Ivoire
-            </span>
-            <h1 className="mt-6 max-w-4xl font-urbanist text-4xl font-bold leading-[1.08] text-white sm:text-5xl lg:text-6xl">
-              Création de site web pour auberge et City Tours en Côte d’Ivoire :{' '}
-              <span className="bg-gradient-to-r from-brand-primary to-brand-secondary bg-clip-text text-transparent">
-                inspirez dès le premier clic
-              </span>
-            </h1>
-            <p className="mt-6 max-w-2xl font-kanit text-lg leading-relaxed text-white/85 sm:text-xl">
-              AlteractWeb crée des sites web pour auberges, maisons d’hôtes, City Tours et activités touristiques en Côte d’Ivoire, pensés pour valoriser vos offres et développer les réservations directes.
-            </p>
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-primary px-7 py-3.5 font-kanit font-bold text-white shadow-lg transition hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black">
-                Parlons de votre projet <ArrowRight size={18} />
-              </a>
-              <a href="#fonctionnalites" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/35 bg-white/10 px-7 py-3.5 font-kanit font-bold text-white backdrop-blur-sm transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white">
-                Découvrir notre approche <ChevronRight size={18} />
-              </a>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 font-kanit text-sm text-white/80">
-              {['Design immersif', 'Réservation directe', 'Paiement sécurisé', 'SEO touristique'].map((item) => (
-                <span key={item} className="flex items-center gap-2"><CheckCircle2 size={16} className="text-brand-secondary" />{item}</span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* INTRODUCTION CLASSIQUE */}
-      <section className="px-4 py-20 sm:py-24">
-        <div className="container mx-auto max-w-4xl text-center">
-          <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">
-            Auberge & City Tours
-          </span>
-          <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">
-            Un site touristique conçu pour valoriser vos hébergements et vos circuits
-          </h2>
-          <p className="mx-auto mt-6 max-w-3xl font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">
-            AlteractWeb accompagne les auberges, maisons d’hôtes, guides et opérateurs de City Tours dans la création de leur site internet en Côte d’Ivoire. Nous concevons des sites touristiques immersifs et performants qui valorisent les hébergements, circuits et expériences locales tout en facilitant la réservation directe.
-          </p>
-        </div>
-      </section>
-
-      {/* PRÉSENTATION IMMERSIVE */}
-      <section ref={scrollContainerRef} className="relative bg-gray-50 dark:bg-[#121212] lg:h-screen lg:overflow-hidden">
-        <div className="absolute bottom-8 right-8 z-10 hidden font-urbanist text-sm font-bold text-gray-400 lg:block">01 / 02</div>
-        <div className="flex flex-col lg:h-full lg:w-[200vw] lg:flex-row">
-          <div ref={(element) => { if (element) panelsRef.current[0] = element; }} className="flex w-full items-center px-4 py-24 sm:py-28 lg:h-full lg:w-screen lg:flex-shrink-0 lg:py-0">
-            <div className="container mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
-              <div>
-                <ul className="space-y-3 font-kanit text-gray-700 dark:text-gray-300" aria-label="Atouts de votre site touristique">
-                  {presentationPoints.map((item) => (
-                    <li key={item} className="flex items-start gap-3"><span className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-brand-primary/10"><CheckCircle2 size={14} className="text-brand-primary" /></span><span>{item}</span></li>
-                  ))}
-                </ul>
-              </div>
-              <div className="relative rounded-3xl border border-gray-200 bg-white p-5 shadow-2xl dark:border-gray-800 dark:bg-[#1a1a1a] sm:p-7">
-                <div className="flex items-center justify-between border-b border-gray-200 pb-4 dark:border-gray-800">
-                  <div><p className="font-kanit text-xs uppercase tracking-wider text-gray-500">Votre activité touristique</p><p className="mt-1 font-urbanist text-lg font-bold">Une expérience digitale complète</p></div>
-                  <Compass className="text-brand-primary" size={30} />
-                </div>
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  {[{ icon: BedDouble, label: 'Chambres & services' }, { icon: Compass, label: 'Circuits & activités' }, { icon: CalendarDays, label: 'Réservation directe' }, { icon: MapPin, label: 'Parcours & localisation' }].map((item) => {
-                    const Icon = item.icon;
-                    return <div key={item.label} className="rounded-2xl bg-gray-50 p-5 dark:bg-[#262626]"><Icon size={24} className="text-brand-primary" /><p className="mt-4 font-urbanist font-bold">{item.label}</p></div>;
-                  })}
-                </div>
-                <div className="mt-4 flex items-center gap-3 rounded-2xl bg-brand-primary p-5 text-white">
-                  <CreditCard size={24} /><div><p className="font-urbanist font-bold">Réserver et payer simplement</p><p className="mt-1 font-kanit text-sm text-white/80">Un parcours pensé pour convertir.</p></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div id="fonctionnalites" ref={(element) => { if (element) panelsRef.current[1] = element; }} className="flex w-full items-center px-4 py-24 sm:py-28 lg:h-full lg:w-screen lg:flex-shrink-0 lg:py-0">
-            <div className="container mx-auto max-w-6xl">
-              <div className="mx-auto max-w-3xl text-center">
-                <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Fonctionnalités essentielles</span>
-                <p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Chaque fonctionnalité répond à un besoin concret du voyageur et de votre équipe.</p>
-              </div>
-              <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {features.map((feature) => {
-                  const Icon = feature.icon;
-                  return <article key={feature.title} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-gray-800 dark:bg-[#1a1a1a]"><div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-primary/10"><Icon size={22} className="text-brand-primary" /></div><h3 className="mt-4 font-urbanist text-lg font-bold">{feature.title}</h3><p className="mt-3 font-kanit text-sm leading-relaxed text-gray-600 dark:text-gray-400">{feature.description}</p></article>;
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <AubergeCityToursJourney />
 
       {/* BÉNÉFICES */}
       <section className="px-4 py-24 sm:py-28">
         <div className="container mx-auto max-w-6xl">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Pourquoi créer votre site touristique ?</span>
-            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Faites rêver, rassurez et facilitez le départ</h2>
-            <p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Une présence digitale maîtrisée vous aide à attirer, convaincre et fidéliser les voyageurs.</p>
+            <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">
+              Pourquoi un site pour votre activité touristique ?
+            </span>
+            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">
+              Pourquoi créer un site pour votre auberge et vos City Tours ?
+            </h2>
+            <p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">
+              Un site touristique professionnel rend vos chambres et circuits visibles dans les recherches locales, aide les voyageurs à préparer leur séjour et facilite les demandes directes de réservation.
+            </p>
           </div>
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+
+          <div className={`mt-12 ${boardStyles.gridFour}`}>
             {benefits.map((benefit) => {
               const Icon = benefit.icon;
-              return <article key={benefit.number} className="rounded-2xl border border-gray-200 bg-gray-50 p-7 dark:border-gray-800 dark:bg-[#1a1a1a]"><div className="flex items-center justify-between"><Icon size={25} className="text-brand-primary" /><span className="font-urbanist text-sm font-bold text-gray-400">{benefit.number}</span></div><h3 className="mt-6 font-urbanist text-xl font-bold">{benefit.title}</h3><p className="mt-4 font-kanit leading-relaxed text-gray-600 dark:text-gray-400">{benefit.description}</p></article>;
+              return (
+                <article key={benefit.number} className={boardStyles.board}>
+                  <span className={boardStyles.corner} aria-hidden="true" />
+                  <span className={boardStyles.label}>Planche {benefit.number}</span>
+                  <h3>{benefit.title}</h3>
+                  <span className={boardStyles.rule} aria-hidden="true" />
+                  <p className={boardStyles.description}>{benefit.description}</p>
+                  <div className={boardStyles.sketch} aria-hidden="true"><Icon /><span>·····</span><ArrowUpRight /></div>
+                  <p className={boardStyles.annotation}>{benefit.title === 'Gagner en visibilité' ? 'Être trouvé' : benefit.title === 'Donner envie de partir' ? 'Donner envie' : benefit.title === 'Faciliter les demandes' ? 'Passer à l’action' : 'Inspirer confiance'}</p>
+                </article>
+              );
             })}
           </div>
         </div>
@@ -310,77 +108,127 @@ export default function AubergeCityToursPageClient() {
       <section className="bg-gray-50 px-4 py-24 dark:bg-[#121212] sm:py-28">
         <div className="container mx-auto max-w-6xl">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Une solution clé en main</span>
-            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Concentrez-vous sur l’expérience de vos voyageurs</h2>
-            <p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Nous prenons en charge les éléments essentiels de votre performance digitale.</p>
+            <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">
+              Une solution clé en main
+            </span>
+            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">
+              Concentrez-vous sur l’accueil et les découvertes
+            </h2>
+            <p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">
+              Nous prenons en charge les éléments essentiels de votre performance digitale.
+            </p>
           </div>
-          <div className="mt-14 grid gap-7 lg:grid-cols-3">
+
+          <div className={`mt-12 ${boardStyles.gridThree}`}>
             {[
-              { icon: LayoutDashboard, title: 'Réservation simplifiée', text: 'Chambres, circuits et activités sont présentés dans un parcours clair, disponible à toute heure et adapté au mobile.' },
-              { icon: Globe2, title: 'Image & acquisition', text: 'Un design immersif, des contenus inspirants et une architecture SEO captent une clientèle locale et internationale.' },
-              { icon: ShieldCheck, title: 'Autonomie & fiabilité', text: 'Gérez vos contenus et disponibilités sur un site rapide, sécurisé, évolutif et simple à maintenir.' },
-            ].map((pillar) => {
+              { icon: LayoutDashboard, title: 'Demandes directes', text: 'Un chemin clair pour demander une chambre, un circuit ou un programme combiné sans multiplier les échanges.', note: 'Le bon chemin vers le départ' },
+              { icon: Globe2, title: 'Votre destination', text: 'Photos et récits permettent de découvrir vos lieux de séjour et vos excursions avant même d’arriver.', note: 'Votre territoire, votre signature' },
+              { icon: ShieldCheck, title: 'Performance et sécurité', text: 'Un site rapide, responsive, maintenable et conçu selon les bonnes pratiques de sécurité et de référencement.', note: 'Un ouvrage fait pour durer' },
+            ].map((pillar, index) => {
               const Icon = pillar.icon;
-              return <article key={pillar.title} className="rounded-3xl border border-gray-200 bg-white p-8 shadow-sm dark:border-gray-800 dark:bg-brand-dark"><div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-primary text-white"><Icon size={24} /></div><h3 className="mt-6 font-urbanist text-2xl font-bold">{pillar.title}</h3><p className="mt-4 font-kanit leading-relaxed text-gray-600 dark:text-gray-400">{pillar.text}</p></article>;
+              return (
+                <article key={pillar.title} className={boardStyles.board}>
+                  <span className={boardStyles.corner} aria-hidden="true" />
+                  <span className={boardStyles.label}>{pillar.title}</span>
+                  <h3>{pillar.title}</h3>
+                  <span className={boardStyles.rule} aria-hidden="true" />
+                  <p className={boardStyles.description}>{pillar.text}</p>
+                  <div className={boardStyles.sketch} aria-hidden="true"><Icon /><span>·····</span><ArrowUpRight /></div>
+                  <p className={boardStyles.annotation}>{pillar.note}</p>
+                  <span className={boardStyles.number}>0{index + 1} / 03</span>
+                </article>
+              );
             })}
           </div>
         </div>
       </section>
+            {/* VISUELS À VENIR */}
+      <section className="relative overflow-hidden bg-white px-4 py-24 dark:bg-brand-dark sm:py-28">
+        {/* Décoration de fond */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full border border-brand-primary/10"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-52 -left-52 h-[420px] w-[420px] rounded-full border border-brand-primary/10"
+        />
+
+        <div className="container relative z-10 mx-auto max-w-6xl">
+          {/* En-tête centré */}
+          <div className="mx-auto max-w-4xl text-center">
+            <div className="flex items-center justify-center gap-4">
+              <span className="hidden h-px w-14 bg-brand-primary/50 sm:block" />
+
+              <span className="font-kanit text-xs font-bold uppercase tracking-[0.22em] text-brand-primary">
+                Votre futur site touristique
+              </span>
+
+              <span className="hidden h-px w-14 bg-brand-primary/50 sm:block" />
+            </div>
+
+            <h2 className="mt-5 font-urbanist text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">Imaginez votre futur <span className="text-brand-primary">site touristique</span></h2>
+            <p className="mx-auto mt-6 max-w-3xl font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Un parcours à votre image : inspirer un séjour, présenter les circuits et faciliter la demande. Chaque site est conçu autour de vos hébergements, de vos activités et de vos destinations réelles.</p>
+          </div>
+          <div className="mt-14 grid gap-7 lg:grid-cols-2">
+            {[
+              { title: 'Une adresse où poser ses valises', text: 'Un espace pour imaginer la présentation de vos chambres, de votre accueil et des atouts de votre auberge.', details: 'Hébergement · Services · Localisation' },
+              { title: 'Une expérience à explorer', text: 'Un espace pour imaginer vos circuits, leurs étapes et le chemin vers une demande de réservation.', details: 'Circuits · Départs · Réservation' },
+            ].map((concept, index) => <article key={concept.title} className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-lg dark:border-gray-800 dark:bg-[#1a1a1a]">
+              <div className={placeholder.showcase} role="img" aria-label={`Emplacement réservé au futur visuel ${index + 1} du site touristique`} />
+              <div className="p-7 sm:p-8"><h3 className="font-urbanist text-2xl font-bold sm:text-3xl">{concept.title}</h3><p className="mt-3 font-kanit leading-relaxed text-gray-600 dark:text-gray-400">{concept.text}</p><p className="mt-7 border-t border-gray-100 pt-6 font-kanit text-sm text-brand-primary dark:border-gray-800">{concept.details}</p></div>
+            </article>)}
+          </div>
+        </div>
+      </section>
+
 
       {/* OFFRES */}
-      <section className="px-4 py-24 sm:py-28">
-        <div className="container mx-auto max-w-6xl">
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Nos formules</span>
-            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Une offre adaptée à votre activité touristique</h2>
-            <p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Le périmètre définitif est ajusté après un échange sur vos besoins, vos contenus et vos outils existants.</p>
-          </div>
-          <div className="mt-14 grid gap-7 lg:grid-cols-3">
-            {offers.map((offer) => (
-              <article key={offer.name} className={`relative flex h-full flex-col rounded-3xl border p-8 ${offer.featured ? 'border-brand-primary bg-brand-primary text-white shadow-xl' : 'border-gray-200 bg-white dark:border-gray-800 dark:bg-[#1a1a1a]'}`}>
-                {offer.featured && <span className="absolute right-6 top-6 rounded-full bg-white/15 px-3 py-1 font-kanit text-xs font-bold uppercase tracking-wider">Recommandée</span>}
-                <p className={`font-kanit text-xs font-bold uppercase tracking-[0.16em] ${offer.featured ? 'text-white/75' : 'text-brand-primary'}`}>Offre</p>
-                <h3 className="mt-3 font-urbanist text-3xl font-bold">{offer.name}</h3>
-                <p className={`mt-4 min-h-16 font-kanit leading-relaxed ${offer.featured ? 'text-white/85' : 'text-gray-600 dark:text-gray-400'}`}>{offer.audience}</p>
-                <ul className="mt-7 flex-grow space-y-3">
-                  {offer.items.map((item) => <li key={item} className="flex items-start gap-3 font-kanit text-sm"><CheckCircle2 size={18} className={`mt-0.5 flex-shrink-0 ${offer.featured ? 'text-white' : 'text-brand-primary'}`} /><span>{item}</span></li>)}
-                </ul>
-                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={`mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 py-3 font-kanit font-bold transition ${offer.featured ? 'bg-white text-brand-primary hover:bg-gray-100' : 'bg-brand-primary text-white hover:bg-red-600'}`}>Échanger sur cette offre <MessageCircle size={18} /></a>
+      <section className={offerStyles.section} aria-labelledby="auberge-offers-title">
+        <div className={offerStyles.heading}>
+          <p className={offerStyles.eyebrow}>Nos formules · Site web auberge et City Tours à Abidjan</p>
+          <h2 id="auberge-offers-title">Une formule adaptée à votre façon de faire voyager</h2>
+          <p>Le périmètre définitif est ajusté après un échange sur vos besoins, vos contenus et vos outils existants. Nous concevons votre site touristique à Abidjan autour de vos destinations et de vos services.</p>
+        </div>
+        <div className={offerStyles.grid}>
+          {offers.map((offer, index) => {
+            const Icon = [BedDouble, Compass, Globe2][index];
+            return (
+              <article key={offer.name} className={`${offerStyles.board} ${offer.featured ? offerStyles.featured : ''}`}>
+                {offer.featured && <span className={offerStyles.badge}>RECOMMANDÉE</span>}
+                <span className={offerStyles.ticket}>0{index + 1} / {offer.name.toUpperCase()}</span>
+                <Icon className={offerStyles.icon} size={32} strokeWidth={1.25} aria-hidden="true" />
+                <h3>{offer.name}</h3>
+                <p className={offerStyles.audience}>{offer.audience}</p>
+                <span className={offerStyles.rule} aria-hidden="true" />
+                <ul>{offer.items.map(item => <li key={item}><CheckCircle2 size={18} aria-hidden="true" /><span>{item}</span></li>)}</ul>
+                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={offerStyles.button}>Échanger sur cette offre <MessageCircle size={18} aria-hidden="true" /></a>
               </article>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </section>
 
       {/* MÉTHODE */}
-      <section id="methode" className="bg-gray-50 px-4 py-24 dark:bg-[#121212] sm:py-28">
-        <div className="container mx-auto max-w-5xl">
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Notre méthode</span>
-            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">De votre offre touristique à la mise en ligne</h2>
-            <p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Un accompagnement structuré pour construire un site fidèle à votre univers.</p>
-          </div>
-          <div className="relative mt-14 grid gap-8 md:grid-cols-4">
-            <div className="absolute left-[12%] right-[12%] top-8 hidden h-px bg-gray-300 dark:bg-gray-700 md:block" />
-            {processSteps.map((step, index) => (
-              <article key={step.title} className="relative text-center"><div className="relative z-10 mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-primary font-urbanist text-xl font-bold text-white shadow-lg">{index + 1}</div><h3 className="mt-6 font-urbanist text-lg font-bold">{step.title}</h3><p className="mt-3 font-kanit text-sm leading-relaxed text-gray-600 dark:text-gray-400">{step.description}</p></article>
-            ))}
-          </div>
+      <section id="methode" className={offerStyles.method} aria-labelledby="auberge-method-title">
+        <div className={offerStyles.heading}>
+          <p className={offerStyles.eyebrow}>Le carnet de fabrication</p>
+          <h2 id="auberge-method-title">De votre destination à la mise en ligne</h2>
+          <p>Un accompagnement structuré pour construire un site fidèle à vos hébergements et expériences.</p>
+        </div>
+        <div className={offerStyles.methodGrid}>
+          {processSteps.map((step, index) => {
+            const Icon = [ClipboardList, PencilRuler, Code2, Send][index];
+            return <article className={offerStyles.step} key={step.title}>
+              <span className={offerStyles.stepNumber}>ÉTAPE 0{index + 1}</span>
+              <Icon size={38} strokeWidth={1.25} aria-hidden="true" />
+              <h3>{step.title}</h3><p>{step.description}</p>
+            </article>;
+          })}
         </div>
       </section>
 
-      {/* CTA FINAL */}
-      <section className="bg-brand-primary px-4 py-24 text-white sm:py-28">
-        <div className="container mx-auto max-w-4xl text-center">
-          <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-white/75">Votre expérience mérite d’être découverte</span>
-          <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">Créons un site qui donne envie de partir</h2>
-          <p className="mx-auto mt-6 max-w-2xl font-kanit text-lg leading-relaxed text-white/85 sm:text-xl">Échangeons gratuitement sur vos hébergements, vos circuits, vos besoins de réservation et l’image que vous souhaitez transmettre.</p>
-          <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-8 py-3.5 font-kanit font-bold text-brand-primary shadow-lg transition hover:bg-gray-100">Parler à un expert <MessageCircle size={19} /></a>
-            <Link href="/contact" className="inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-white/35 px-8 py-3.5 font-kanit font-bold text-white transition hover:bg-white/10">Nous envoyer votre brief</Link>
-          </div>
-        </div>
-      </section>
+      <AtelierFinalCTA whatsappHref={whatsappHref} />
     </main>
   );
 }

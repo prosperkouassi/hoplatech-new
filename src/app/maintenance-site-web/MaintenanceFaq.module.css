@@ -1,0 +1,76 @@
+.list {
+  --note-size: 40px;
+  --note-gap: 18px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: var(--note-size) minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: var(--note-gap);
+}
+
+.summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+.note {
+  --note-angle: -3deg;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--note-size);
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, #fff4bf, #f0df96);
+  color: #46391f;
+  box-shadow: 1px 3px 5px #241b143d;
+  transform: rotate(var(--note-angle));
+  font-family: var(--font-kanit), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.list > details:nth-child(even) .note {
+  --note-angle: 3deg;
+}
+
+.note::before,
+.note::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.note::before {
+  top: -3px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 24%, #ffb2ac, #d8323e 48%, #8a1c2b);
+  box-shadow: 1px 2px 2px #49171b66;
+}
+
+.note::after {
+  right: 0;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  background: linear-gradient(135deg, #fff8d5 32%, #d8bf70);
+  box-shadow: -1px -1px 2px #58471b35;
+}
+
+.answer {
+  margin-inline-start: calc(var(--note-size) + var(--note-gap));
+}
+
+@media (max-width: 640px) {
+  .list {
+    --note-size: 34px;
+    --note-gap: 12px;
+  }
+}

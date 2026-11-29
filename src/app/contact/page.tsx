@@ -231,7 +231,7 @@ function ContactForm() {
 
             <div>
               <label className="block text-sm font-bold mb-2 font-kanit text-brand-dark dark:text-white">
-                Secteur d'activité
+                Secteur d&apos;activité
               </label>
 
               <select
@@ -319,14 +319,14 @@ function ContactForm() {
               htmlFor="consent"
               className="text-sm text-gray-600 dark:text-gray-400 font-kanit leading-relaxed cursor-pointer"
             >
-              J'accepte la{' '}
+              J&apos;accepte la{' '}
               <Link
                 href="/politique-confidentialite"
                 className="text-brand-primary hover:underline"
               >
                 politique de confidentialité
               </Link>{' '}
-              et j'autorise Alteractweb à me recontacter concernant ma
+              et j&apos;autorise Alteractweb à me recontacter concernant ma
               demande. *
             </label>
           </div>

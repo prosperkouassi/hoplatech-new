@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import GestionLocativePageClient from './GestionLocativePageClient';
+import Breadcrumbs from '@/components/Breadcrumbs';
 
 const pageUrl = 'https://alteractweb.com/solutions/gestion-locative';
 
@@ -59,7 +60,7 @@ export default function GestionLocativePage() {
           __html: JSON.stringify(softwareSchema),
         }}
       />
-      <GestionLocativePageClient />
+      <GestionLocativePageClient breadcrumbs={<Breadcrumbs pathname="/solutions/gestion-locative" />} />
     </>
   );
 }

@@ -1,0 +1,29 @@
+.card.card {
+  min-height: 0;
+}
+
+.card.card h3 {
+  margin: 0;
+  font: inherit;
+  letter-spacing: normal;
+}
+
+.card.card > p {
+  margin: 16px 0 0;
+}
+
+.step {
+  margin-inline-end: 0.25em;
+}
+
+@media (min-width: 701px) and (max-width: 1023px) {
+  .grid {
+    grid-auto-rows: 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid.grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

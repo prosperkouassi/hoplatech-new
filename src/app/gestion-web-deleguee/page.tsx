@@ -2,20 +2,28 @@ import type { Metadata } from "next";
 import GestionWebDelegueeContent from "./GestionWebDelegueeContent";
 
 const url = "https://alteractweb.com/gestion-web-deleguee";
+const title = "Gestion web déléguée à Abidjan | AlteractWeb";
+const description =
+  "Déléguez la gestion de votre site internet à AlteractWeb en Côte d'Ivoire : actualisation des contenus, suivi technique et évolutions web.";
 
 export const metadata: Metadata = {
-  title: "TMA à Abidjan et gestion de sites web | AlteractWeb",
-  description: "TMA et maintenance de logiciels métiers à Abidjan, gestion de sites web en Côte d’Ivoire. Diagnostic technique obligatoire et contrat annuel sur mesure.",
+  title,
+  description,
   alternates: { canonical: url },
   openGraph: {
-    title: "TMA et gestion de sites web à Abidjan | AlteractWeb",
-    description: "Gestion de sites internet et maintenance de logiciels métiers en Côte d’Ivoire. TMA sur mesure après diagnostic technique.",
+    title,
+    description,
     url,
     type: "website",
     locale: "fr_CI",
     siteName: "AlteractWeb",
   },
   robots: { index: true, follow: true },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
 
 const faq = [

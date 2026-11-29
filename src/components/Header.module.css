@@ -1,0 +1,58 @@
+.pageTop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.header[data-hero-overlay="true"] {
+  margin-bottom: calc(-1 * var(--site-header-height));
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.header[data-hero-overlay="true"][data-scrolled="false"]:not([data-mobile-menu-open="true"]) {
+  background-color: transparent;
+  border-color: transparent;
+  backdrop-filter: none;
+
+  .wordmark {
+    filter: brightness(1.08) drop-shadow(0 1px 2px rgb(0 0 0 / 50%));
+  }
+
+  > div > a,
+  .desktopNav > a,
+  .desktopNav > div > button,
+  .themeToggle,
+  .themeToggle svg,
+  .mobileToggle {
+    color: white;
+  }
+
+  .desktopNav > a:hover,
+  .desktopNav > div > button:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .themeToggle:hover {
+    background-color: rgb(255 255 255 / 15%);
+  }
+
+  > div > a:focus-visible,
+  .desktopNav > a:focus-visible,
+  .desktopNav > div > button:focus-visible,
+  .themeToggle:focus-visible,
+  .mobileToggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header[data-hero-overlay="true"],
+  .header[data-hero-overlay="true"] :is(a, button, svg) {
+    transition: none;
+  }
+}

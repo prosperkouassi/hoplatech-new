@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import GestionAssoPageClient from './GestionAssoPageClient';
+import Breadcrumbs from '@/components/Breadcrumbs';
 
 const pageUrl = 'https://alteractweb.com/solutions/gestion-asso';
 
@@ -59,7 +60,7 @@ export default function GestionAssoPage() {
           __html: JSON.stringify(softwareSchema),
         }}
       />
-      <GestionAssoPageClient />
+      <GestionAssoPageClient breadcrumbs={<Breadcrumbs pathname="/solutions/gestion-asso" />} />
     </>
   );
 }

@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import MaintenanceContent from "./MaintenanceContent";
 
 const url = "https://alteractweb.com/maintenance-site-web";
+const title = "Maintenance de site web à Abidjan | AlteractWeb";
+const description =
+  "AlteractWeb assure la maintenance de votre site web à Abidjan et en Côte d'Ivoire : mises à jour, sauvegardes, sécurité et suivi technique.";
 
 export const metadata: Metadata = {
-  title: "Maintenance site web Abidjan, Côte d’Ivoire | AlteractWeb",
-  description:
-    "Maintenance de site web à Abidjan et en Côte d’Ivoire : WordPress, Next.js et React. Sécurité, mises à jour et suivi dès 18 000 FCFA/mois.",
+  title,
+  description,
   alternates: { canonical: url },
   openGraph: {
-    title: "Maintenance de site web à Abidjan | AlteractWeb",
-    description:
-      "Maintenance de sites WordPress, Next.js et React à Abidjan et en Côte d’Ivoire. Forfaits mensuels dès 18 000 FCFA.",
+    title,
+    description,
     url,
     type: "website",
     locale: "fr_CI",
@@ -20,8 +21,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   twitter: {
     card: "summary_large_image",
-    title: "Maintenance de site web à Abidjan | AlteractWeb",
-    description: "Maintenance WordPress, Next.js et React en Côte d’Ivoire, dès 18 000 FCFA/mois.",
+    title,
+    description,
   },
 };
 

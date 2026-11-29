@@ -1,181 +1,35 @@
+// Page service site e-commerce
 'use client';
 
-import { useEffect, useRef } from 'react';
-import Link from 'next/link';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import EcommerceHero from './EcommerceHero';
+import EcommerceJourney from './EcommerceJourney';
+import boardStyles from './EcommerceBoards.module.css';
+import offerStyles from './EcommerceOffers.module.css';
+import AtelierFinalCTA from '@/components/AtelierFinalCTA';
+import placeholder from './EcommerceImagePlaceholder.module.css';
 import {
-  ArrowRight,
-  BarChart3,
-  Boxes,
-  CheckCircle2,
   ChevronDown,
-  ChevronRight,
-  CreditCard,
-  Dumbbell,
-  Gauge,
-  Gem,
-  Laptop,
-  MessageCircle,
-  Package,
-  Palette,
-  Plug,
-  RefreshCw,
-  Shirt,
+  ArrowUpRight,
+  CalendarDays,
+  Camera,
+  CheckCircle2,
+  Globe2,
   ShoppingBag,
-  ShoppingCart,
+  LayoutDashboard,
+  MessageCircle,
+  ClipboardList,
+  PencilRuler,
+  Code2,
+  Send,
+  Search,
+  ShieldCheck,
   Sparkles,
-  Store,
-  Truck,
-  Users,
 } from 'lucide-react';
 
-gsap.registerPlugin(ScrollTrigger);
+
 
 const whatsappHref =
-  'https://wa.me/2250714074124?text=Bonjour%2C%20je%20souhaite%20%C3%A9changer%20sur%20la%20cr%C3%A9ation%20d%27un%20site%20e-commerce.';
-
-const ecommerceFoundations = [
-  {
-    number: '01',
-    icon: Gauge,
-    title: 'Performance rapide',
-    description:
-      'Une boutique légère et rapide facilite la navigation, améliore le référencement et limite les abandons avant l’achat.',
-  },
-  {
-    number: '02',
-    icon: Palette,
-    title: 'Design moderne et rassurant',
-    description:
-      'Une interface cohérente avec votre marque valorise les produits et inspire confiance dès les premières secondes.',
-  },
-  {
-    number: '03',
-    icon: CreditCard,
-    title: 'Paiements adaptés au marché',
-    description:
-      'Cartes bancaires, Mobile Money, paiement à la livraison ou virement sont intégrés selon vos clients et les prestataires compatibles.',
-  },
-  {
-    number: '04',
-    icon: Boxes,
-    title: 'Gestion centralisée',
-    description:
-      'Produits, variantes, stocks, commandes, promotions et clients sont organisés dans une interface d’administration claire.',
-  },
-  {
-    number: '05',
-    icon: ShoppingCart,
-    title: 'Parcours d’achat fluide',
-    description:
-      'La navigation guide naturellement le visiteur de la découverte du produit jusqu’à la validation de sa commande.',
-  },
-  {
-    number: '06',
-    icon: BarChart3,
-    title: 'Optimisation de la conversion',
-    description:
-      'Fiches produits, réassurance et appels à l’action sont structurés pour transformer davantage de visiteurs en clients.',
-  },
-  {
-    number: '07',
-    icon: Truck,
-    title: 'Livraison et zones maîtrisées',
-    description:
-      'Les tarifs, délais, zones desservies et options de retrait sont configurés selon votre organisation logistique.',
-  },
-  {
-    number: '08',
-    icon: RefreshCw,
-    title: 'Solution connectée et évolutive',
-    description:
-      'La boutique peut évoluer et se connecter à vos outils de gestion, marketing, livraison ou relation client lorsque des interfaces compatibles existent.',
-  },
-];
-
-const shopTypes = [
-  {
-    icon: Dumbbell,
-    title: 'Sports & bien-être',
-    description: 'Équipements, accessoires, programmes et produits spécialisés.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Marques & créateurs',
-    description: 'Une boutique fidèle à votre univers et à votre positionnement.',
-  },
-  {
-    icon: Shirt,
-    title: 'Mode & vêtements',
-    description: 'Tailles, couleurs, collections, variantes et stocks organisés.',
-  },
-  {
-    icon: Gem,
-    title: 'Bijoux & accessoires',
-    description: 'Des fiches détaillées et des visuels qui valorisent chaque pièce.',
-  },
-  {
-    icon: Laptop,
-    title: 'Électronique',
-    description: 'Caractéristiques, comparaisons et disponibilités clairement présentées.',
-  },
-  {
-    icon: ShoppingBag,
-    title: 'Beauté & cosmétiques',
-    description: 'Gammes, bénéfices, conseils d’utilisation et routines d’achat.',
-  },
-];
-
-const benefits = [
-  {
-    number: '01',
-    icon: Store,
-    title: 'Vendre à toute heure',
-    description:
-      'Votre catalogue reste accessible et vos clients peuvent commander sans dépendre des horaires d’un point de vente.',
-  },
-  {
-    number: '02',
-    icon: Users,
-    title: 'Élargir votre clientèle',
-    description:
-      'Une boutique bien référencée vous permet de toucher de nouveaux acheteurs au-delà de votre zone habituelle.',
-  },
-  {
-    number: '03',
-    icon: BarChart3,
-    title: 'Piloter vos ventes',
-    description:
-      'Suivez les commandes, les produits les plus consultés et les performances utiles à vos décisions commerciales.',
-  },
-  {
-    number: '04',
-    icon: Sparkles,
-    title: 'Maîtriser votre marque',
-    description:
-      'Vous contrôlez votre présentation, votre discours et l’expérience offerte, sans dépendre uniquement d’une marketplace.',
-  },
-];
-
-const processSteps = [
-  {
-    title: 'Cadrage commercial',
-    description: 'Nous définissons vos produits, vos clients, vos règles de vente et vos objectifs.',
-  },
-  {
-    title: 'Parcours & design',
-    description: 'Nous structurons le catalogue et concevons une expérience d’achat fidèle à votre marque.',
-  },
-  {
-    title: 'Développement',
-    description: 'Nous intégrons la boutique, les paiements et les connexions prévues au périmètre.',
-  },
-  {
-    title: 'Tests & lancement',
-    description: 'Nous testons les commandes, déployons la boutique et vous formons à sa gestion.',
-  },
-];
+  'https://wa.me/2250714074124?text=Bonjour%2C%20je%20souhaite%20%C3%A9changer%20sur%20la%20cr%C3%A9ation%20d%E2%80%99une%20boutique%20en%20ligne';
 
 const faqItems = [
   {
@@ -220,374 +74,72 @@ const faqItems = [
   },
 ];
 
+const benefits = [
+  { number: '01', icon: Search, title: 'Être trouvé', description: 'Rendez vos produits visibles sur les recherches pertinentes à Abidjan et en Côte d’Ivoire.' },
+  { number: '02', icon: Camera, title: 'Donner envie', description: 'Présentez vos produits avec des visuels et descriptions qui aident à choisir.' },
+  { number: '03', icon: CalendarDays, title: 'Faciliter l’achat', description: 'Réduisez les obstacles entre la fiche produit et la commande.' },
+  { number: '04', icon: Sparkles, title: 'Fidéliser', description: 'Offrez une expérience claire qui donne envie de revenir.' },
+];
+
+const offers = [
+  { name: 'Lancement', audience: 'Commerçants qui ouvrent leur première boutique', items: ['Boutique responsive et catalogue', 'Fiches produits et catégories', 'Panier et tunnel de commande', 'Paiement selon les solutions compatibles', 'SEO des produits et pages principales'] },
+  { name: 'Croissance', audience: 'Boutiques qui souhaitent développer leurs ventes', items: ['Toutes les fonctionnalités Lancement', 'Design personnalisé et contenus optimisés', 'Variantes, promotions et codes de réduction', 'Gestion des stocks et commandes', 'Zones et tarifs de livraison'], featured: true },
+  { name: 'Sur mesure', audience: 'Catalogues et parcours de vente plus complexes', items: ['Toutes les fonctionnalités Croissance', 'Parcours et intégrations sur mesure', 'Gestion avancée selon les besoins', 'Automatisations possibles après cadrage', 'Architecture évolutive et accompagnement'] },
+];
+
+const processSteps = [
+  {
+    title: 'Immersion',
+    description: 'Nous découvrons votre activité, votre clientèle et vos objectifs.',
+  },
+  {
+    title: 'Conception',
+    description: 'Nous structurons vos contenus dans un parcours clair.',
+  },
+  {
+    title: 'Développement',
+    description: 'Nous intégrons les fonctionnalités, le responsive et les optimisations SEO.',
+  },
+  {
+    title: 'Mise en ligne',
+    description: 'Nous testons, déployons et vous accompagnons dans la prise en main.',
+  },
+];
+
 export default function EcommerceWebsitePageClient() {
-  const expertiseRef = useRef<HTMLElement>(null);
-  const expertiseIntroRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef<HTMLElement[]>([]);
-
-  useEffect(() => {
-    const section = expertiseRef.current;
-    const intro = expertiseIntroRef.current;
-    const cards = cardRefs.current.filter(
-      (card): card is HTMLElement => Boolean(card),
-    );
-
-    if (!section || !intro || cards.length === 0) return;
-
-    const media = gsap.matchMedia();
-
-    media.add('(min-width: 1024px)', () => {
-      ScrollTrigger.create({
-        trigger: section,
-        start: 'top 112px',
-        end: 'bottom bottom',
-        pin: intro,
-        pinSpacing: false,
-        invalidateOnRefresh: true,
-      });
-    });
-
-    media.add(
-      '(min-width: 1024px) and (prefers-reduced-motion: no-preference)',
-      () => {
-        cards.forEach((card, index) => {
-          gsap.fromTo(
-            card,
-            {
-              x: index % 2 === 0 ? -52 : 52,
-              opacity: 0.35,
-            },
-            {
-              x: 0,
-              opacity: 1,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: card,
-                start: 'top 92%',
-                end: 'top 58%',
-                scrub: 0.7,
-                invalidateOnRefresh: true,
-              },
-            },
-          );
-        });
-      },
-    );
-
-    ScrollTrigger.refresh();
-    return () => media.revert();
-  }, []);
-
   return (
-    <main className="overflow-x-clip bg-white text-brand-dark dark:bg-brand-dark dark:text-white">
-      {/* HERO */}
-      <section className="relative overflow-hidden bg-[#0f0f10] px-4 py-24 text-white sm:py-28 lg:min-h-[calc(100svh-4rem)] lg:py-32">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_24%,rgba(247,64,57,0.24),transparent_35%),radial-gradient(circle_at_18%_82%,rgba(212,61,73,0.16),transparent_32%)]" />
-        <div className="absolute inset-0 opacity-[0.06] [background-image:linear-gradient(rgba(255,255,255,.8)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.8)_1px,transparent_1px)] [background-size:48px_48px]" />
+    <main className="overflow-x-hidden bg-white text-brand-dark dark:bg-brand-dark dark:text-white">
+      <EcommerceHero whatsappHref={whatsappHref} />
 
-        <div className="container relative z-10 mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
-          <div>
-            <span className="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 font-kanit text-xs font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
-              Création de site e-commerce
-            </span>
-            <h1 className="mt-6 max-w-4xl font-urbanist text-4xl font-bold leading-[1.08] text-white sm:text-5xl lg:text-6xl">
-              Création de site e-commerce en Côte d’Ivoire :{' '}
-              <span className="bg-gradient-to-r from-brand-primary to-brand-secondary bg-clip-text text-transparent">
-                transformez vos visites en ventes
-              </span>
-            </h1>
-            <p className="mt-6 max-w-2xl font-kanit text-lg leading-relaxed text-white/80 sm:text-xl">
-              AlteractWeb crée des boutiques en ligne en Côte d’Ivoire conçues pour valoriser vos produits, faciliter le paiement et la livraison et transformer davantage de visiteurs en clients.
-            </p>
-
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-primary px-7 py-3.5 font-kanit font-bold text-white shadow-lg transition hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
-              >
-                Parlons de votre boutique <ArrowRight size={18} />
-              </a>
-              <a
-                href="#expertise-ecommerce"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 px-7 py-3.5 font-kanit font-bold text-white backdrop-blur-sm transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white"
-              >
-                Découvrir notre approche <ChevronRight size={18} />
-              </a>
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 font-kanit text-sm text-white/75">
-              {['Paiements sécurisés', 'Mobile Money', 'Gestion des commandes', 'Responsive'].map(
-                (item) => (
-                  <span key={item} className="flex items-center gap-2">
-                    <CheckCircle2 size={16} className="text-brand-secondary" />
-                    {item}
-                  </span>
-                ),
-              )}
-            </div>
-          </div>
-
-          <div className="relative mx-auto w-full max-w-xl lg:mx-0">
-            <div className="absolute -inset-8 rounded-full bg-brand-primary/20 blur-3xl" />
-            <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-white/[0.08] p-3 shadow-2xl backdrop-blur-md sm:p-4">
-              <div className="flex items-center gap-2 border-b border-white/10 px-2 pb-3">
-                <span className="h-2.5 w-2.5 rounded-full bg-brand-primary" />
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                <div className="ml-3 h-7 flex-1 rounded-lg bg-white/10" />
-              </div>
-              <div className="grid gap-4 p-3 sm:grid-cols-[1.1fr_.9fr] sm:p-5">
-                <div className="rounded-2xl bg-white p-5 text-brand-dark">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="font-kanit text-xs font-bold uppercase tracking-wider text-brand-primary">Nouvelle collection</p>
-                      <p className="mt-2 font-urbanist text-xl font-bold">Votre boutique</p>
-                    </div>
-                    <ShoppingBag size={28} className="text-brand-primary" />
-                  </div>
-                  <div className="mt-6 grid grid-cols-2 gap-3">
-                    {[0, 1, 2, 3].map((item) => (
-                      <div key={item} className="rounded-xl bg-gray-100 p-3">
-                        <div className="h-20 rounded-lg bg-gradient-to-br from-brand-primary/20 to-gray-200" />
-                        <div className="mt-3 h-2.5 w-4/5 rounded-full bg-gray-300" />
-                        <div className="mt-2 h-2.5 w-2/5 rounded-full bg-brand-primary/30" />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="grid gap-4">
-                  <div className="rounded-2xl bg-brand-primary p-5">
-                    <p className="font-kanit text-xs uppercase tracking-wider text-white/70">Commandes</p>
-                    <p className="mt-3 font-urbanist text-4xl font-bold">+24%</p>
-                    <p className="mt-2 font-kanit text-sm text-white/70">Une expérience pensée pour convertir.</p>
-                  </div>
-                  <div className="rounded-2xl bg-white/10 p-5">
-                    <CreditCard size={25} className="text-brand-secondary" />
-                    <p className="mt-4 font-urbanist font-bold">Paiement fluide</p>
-                  </div>
-                  <div className="rounded-2xl bg-white/10 p-5">
-                    <Truck size={25} className="text-brand-secondary" />
-                    <p className="mt-4 font-urbanist font-bold">Livraison maîtrisée</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* INTRODUCTION */}
-      <section className="px-4 py-24 sm:py-28">
-        <div className="container mx-auto max-w-4xl text-center">
-          <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">
-            Votre activité accessible partout
-          </span>
-          <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">
-            Création de boutique en ligne sur mesure en Côte d’Ivoire
-          </h2>
-          <div className="mx-auto mt-6 max-w-3xl space-y-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">
-            <p>
-              AlteractWeb accompagne les entreprises, les marques et les porteurs de projets dans la création de sites e-commerce et boutiques en ligne en Côte d’Ivoire, modernes, performants et évolutifs.
-            </p>
-            <p>
-              Votre plateforme est pensée pour valoriser les produits, faciliter la gestion quotidienne et offrir une expérience d’achat claire à chaque étape.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* EXPERTISE ANIMÉE */}
-      <section
-        id="expertise-ecommerce"
-        ref={expertiseRef}
-        className="bg-gray-50 px-4 py-24 dark:bg-[#121212] sm:py-28 lg:py-32"
-      >
-        <div className="container mx-auto grid max-w-6xl gap-14 lg:grid-cols-[320px_1fr] lg:gap-16">
-          <div ref={expertiseIntroRef} className="h-fit lg:self-start">
-            <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">
-              Pensé pour vendre
-            </span>
-            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">
-              Notre expertise au service de la réussite de votre e-commerce
-            </h2>
-            <p className="mt-6 font-kanit leading-relaxed text-gray-600 dark:text-gray-400">
-              Une boutique performante doit relier expérience client, opérations commerciales et fondations techniques fiables.
-            </p>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-primary px-6 py-3 font-kanit font-bold text-white transition hover:bg-red-600"
-            >
-              Commençons <ArrowRight size={18} />
-            </a>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-2 lg:gap-x-8 lg:gap-y-16">
-            {ecommerceFoundations.map((foundation, index) => {
-              const Icon = foundation.icon;
-              return (
-                <article
-                  key={foundation.number}
-                  ref={(element) => {
-                    if (element) cardRefs.current[index] = element;
-                  }}
-                  className="border-t border-gray-300 py-7 dark:border-gray-700 lg:min-h-[300px] lg:py-8"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-urbanist text-5xl font-bold text-gray-300 dark:text-gray-700">
-                      {foundation.number}
-                    </span>
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-primary/10">
-                      <Icon size={22} className="text-brand-primary" />
-                    </div>
-                  </div>
-                  <h3 className="mt-8 font-urbanist text-xl font-bold sm:text-2xl">{foundation.title}</h3>
-                  <p className="mt-4 font-kanit leading-relaxed text-gray-600 dark:text-gray-400">
-                    {foundation.description}
-                  </p>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* TYPOLOGIES */}
-      <section className="px-4 py-24 sm:py-28">
-        <div className="container mx-auto max-w-6xl">
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">
-              Une boutique adaptée à votre univers
-            </span>
-            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">
-              Chaque catalogue mérite une expérience sur mesure
-            </h2>
-            <p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">
-              La navigation, les fiches produits et les fonctionnalités sont organisées selon les usages propres à votre secteur.
-            </p>
-          </div>
-
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {shopTypes.map((type) => {
-              const Icon = type.icon;
-              return (
-                <article
-                  key={type.title}
-                  className="group rounded-3xl border border-gray-200 bg-white p-7 transition hover:-translate-y-1 hover:border-brand-primary/40 hover:shadow-lg dark:border-gray-800 dark:bg-[#1a1a1a]"
-                >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-primary/10 transition group-hover:bg-brand-primary">
-                    <Icon size={24} className="text-brand-primary group-hover:text-white" />
-                  </div>
-                  <h3 className="mt-6 font-urbanist text-xl font-bold">{type.title}</h3>
-                  <p className="mt-4 font-kanit leading-relaxed text-gray-600 dark:text-gray-400">{type.description}</p>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ÉCOSYSTÈME COMMERCE */}
-      <section className="bg-[#111113] px-4 py-24 text-white sm:py-28">
-        <div className="container mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-secondary">
-              Un écosystème connecté
-            </span>
-            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">
-              Une boutique qui simplifie vos ventes et vos opérations
-            </h2>
-            <p className="mt-6 font-kanit text-lg leading-relaxed text-white/70">
-              Nous sélectionnons les technologies et connexions adaptées à votre organisation, sans ajouter de complexité inutile.
-            </p>
-
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-              {[
-                'Catalogue et variantes',
-                'Stock et commandes',
-                'Mobile Money et cartes',
-                'Promotions et codes de réduction',
-                'Livraison et retrait',
-                'Statistiques et suivi commercial',
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-3 font-kanit text-sm text-white/80">
-                  <CheckCircle2 size={18} className="mt-0.5 flex-shrink-0 text-brand-secondary" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-primary px-6 py-3 font-kanit font-bold text-white transition hover:bg-red-600"
-            >
-              Étudier mon projet <ArrowRight size={18} />
-            </a>
-          </div>
-
-          <div className="relative">
-            <div className="absolute -inset-8 rounded-full bg-brand-primary/15 blur-3xl" />
-            <div className="relative rounded-3xl border border-white/10 bg-white/[0.06] p-6 shadow-2xl sm:p-8">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="font-kanit text-xs uppercase tracking-wider text-white/45">Votre commerce</p>
-                  <p className="mt-2 font-urbanist text-2xl font-bold">Un pilotage centralisé</p>
-                </div>
-                <Plug size={34} className="text-brand-secondary" />
-              </div>
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                {[
-                  { icon: Package, value: 'Produits', label: 'Catalogue structuré' },
-                  { icon: CreditCard, value: 'Paiements', label: 'Parcours sécurisé' },
-                  { icon: Truck, value: 'Livraison', label: 'Règles personnalisées' },
-                  { icon: BarChart3, value: 'Données', label: 'Suivi des ventes' },
-                ].map((metric) => {
-                  const Icon = metric.icon;
-                  return (
-                    <div key={metric.value} className="rounded-2xl bg-white/[0.07] p-5">
-                      <Icon size={24} className="text-brand-secondary" />
-                      <p className="mt-4 font-urbanist text-xl font-bold">{metric.value}</p>
-                      <p className="mt-2 font-kanit text-sm text-white/60">{metric.label}</p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <EcommerceJourney />
 
       {/* BÉNÉFICES */}
       <section className="px-4 py-24 sm:py-28">
         <div className="container mx-auto max-w-6xl">
           <div className="mx-auto max-w-3xl text-center">
             <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">
-              Développez votre activité
+              Pourquoi un site e-commerce ?
             </span>
             <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">
-              Votre boutique devient un véritable canal de vente
+              Pourquoi créer un site e-commerce à Abidjan ?
             </h2>
             <p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">
-              Une plateforme maîtrisée vous aide à vendre, comprendre vos clients et construire une relation durable avec eux.
+Un site e-commerce professionnel rend vos produits visibles à Abidjan et en Côte d’Ivoire, facilite le choix et accompagne chaque client jusqu’à sa commande.
             </p>
           </div>
 
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className={`mt-12 ${boardStyles.gridFour}`}>
             {benefits.map((benefit) => {
               const Icon = benefit.icon;
               return (
-                <article key={benefit.number} className="rounded-2xl border border-gray-200 bg-gray-50 p-7 dark:border-gray-800 dark:bg-[#1a1a1a]">
-                  <div className="flex items-center justify-between">
-                    <Icon size={25} className="text-brand-primary" />
-                    <span className="font-urbanist text-sm font-bold text-gray-400">{benefit.number}</span>
-                  </div>
-                  <h3 className="mt-6 font-urbanist text-xl font-bold">{benefit.title}</h3>
-                  <p className="mt-4 font-kanit leading-relaxed text-gray-600 dark:text-gray-400">{benefit.description}</p>
+                <article key={benefit.number} className={boardStyles.board}>
+                  <span className={boardStyles.corner} aria-hidden="true" />
+                  <span className={boardStyles.label}>Planche {benefit.number}</span>
+                  <h3>{benefit.title}</h3>
+                  <span className={boardStyles.rule} aria-hidden="true" />
+                  <p className={boardStyles.description}>{benefit.description}</p>
+                  <div className={boardStyles.sketch} aria-hidden="true"><Icon /><span>·····</span><ArrowUpRight /></div>
+                  <p className={boardStyles.annotation}>{["Être trouvé", "Donner envie", "Passer à l’action", "Inspirer confiance"][Number(benefit.number) - 1]}</p>
                 </article>
               );
             })}
@@ -595,27 +147,127 @@ export default function EcommerceWebsitePageClient() {
         </div>
       </section>
 
-      {/* MÉTHODE */}
+      {/* PILIERS */}
       <section className="bg-gray-50 px-4 py-24 dark:bg-[#121212] sm:py-28">
-        <div className="container mx-auto max-w-5xl">
+        <div className="container mx-auto max-w-6xl">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Notre méthode</span>
-            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">De votre catalogue à vos premières commandes</h2>
+            <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">
+              Une solution clé en main
+            </span>
+            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">
+              Concentrez-vous sur vos produits et vos clients
+            </h2>
             <p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">
-              Un parcours structuré pour sécuriser les décisions commerciales, techniques et opérationnelles.
+              Nous prenons en charge les éléments essentiels de votre performance digitale.
             </p>
           </div>
 
-          <div className="relative mt-14 grid gap-8 md:grid-cols-4">
-            <div className="absolute left-[12%] right-[12%] top-8 hidden h-px bg-gray-300 dark:bg-gray-700 md:block" />
-            {processSteps.map((step, index) => (
-              <article key={step.title} className="relative text-center">
-                <div className="relative z-10 mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-primary font-urbanist text-xl font-bold text-white shadow-lg">{index + 1}</div>
-                <h3 className="mt-6 font-urbanist text-lg font-bold">{step.title}</h3>
-                <p className="mt-3 font-kanit text-sm leading-relaxed text-gray-600 dark:text-gray-400">{step.description}</p>
-              </article>
-            ))}
+          <div className={`mt-12 ${boardStyles.gridThree}`}>
+            {[
+              { icon: LayoutDashboard, title: 'Parcours d’achat', text: 'Du catalogue à la commande, chaque étape répond à une question du client.', note: 'Un parcours clair' },
+              { icon: Globe2, title: 'Votre marque', text: 'La boutique reflète votre univers et met les produits au premier plan.', note: 'Votre signature' },
+              { icon: ShieldCheck, title: 'Performance et sécurité', text: 'Une expérience mobile rapide et un paiement traité par un prestataire adapté.', note: 'Un ouvrage fait pour durer' },
+            ].map((pillar, index) => {
+              const Icon = pillar.icon;
+              return (
+                <article key={pillar.title} className={boardStyles.board}>
+                  <span className={boardStyles.corner} aria-hidden="true" />
+                  <span className={boardStyles.label}>{pillar.title}</span>
+                  <h3>{pillar.title}</h3>
+                  <span className={boardStyles.rule} aria-hidden="true" />
+                  <p className={boardStyles.description}>{pillar.text}</p>
+                  <div className={boardStyles.sketch} aria-hidden="true"><Icon /><span>·····</span><ArrowUpRight /></div>
+                  <p className={boardStyles.annotation}>{pillar.note}</p>
+                  <span className={boardStyles.number}>0{index + 1} / 03</span>
+                </article>
+              );
+            })}
           </div>
+        </div>
+      </section>
+            {/* VISUELS À VENIR */}
+      <section className="relative overflow-hidden bg-white px-4 py-24 dark:bg-brand-dark sm:py-28">
+        {/* Décoration de fond */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full border border-brand-primary/10"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-52 -left-52 h-[420px] w-[420px] rounded-full border border-brand-primary/10"
+        />
+
+        <div className="container relative z-10 mx-auto max-w-6xl">
+          {/* En-tête centré */}
+          <div className="mx-auto max-w-4xl text-center">
+            <div className="flex items-center justify-center gap-4">
+              <span className="hidden h-px w-14 bg-brand-primary/50 sm:block" />
+
+              <span className="font-kanit text-xs font-bold uppercase tracking-[0.22em] text-brand-primary">
+                Votre futur site e-commerce
+              </span>
+
+              <span className="hidden h-px w-14 bg-brand-primary/50 sm:block" />
+            </div>
+
+            <h2 className="mt-5 font-urbanist text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">Imaginez votre futur <span className="text-brand-primary">site e-commerce</span></h2>
+            <p className="mx-auto mt-6 max-w-3xl font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Un produit attire le regard. Une fiche répond aux questions. Un paiement clair aide à franchir le pas. Chaque détail compte avant la première commande. Ces espaces accueilleront les visuels de votre futur site.</p>
+          </div>
+          <div className="mt-14 grid gap-7 lg:grid-cols-2">
+            {[
+              { title: 'Une collection qui attire', text: 'Un espace pour vos produits, vos nouveautés et votre univers.', details: 'Catalogue · Collections · Produits' },
+              { title: 'Une commande qui rassure', text: 'Un espace pour le panier, les options de livraison et la confirmation.', details: 'Panier · Paiement · Livraison' },
+            ].map((concept, index) => <article key={concept.title} className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-lg dark:border-gray-800 dark:bg-[#1a1a1a]">
+              <div className={placeholder.showcase} role="img" aria-label={`Emplacement réservé au futur visuel ${index + 1} du site e-commerce`} />
+              <div className="p-7 sm:p-8"><h3 className="font-urbanist text-2xl font-bold sm:text-3xl">{concept.title}</h3><p className="mt-3 font-kanit leading-relaxed text-gray-600 dark:text-gray-400">{concept.text}</p><p className="mt-7 border-t border-gray-100 pt-6 font-kanit text-sm text-brand-primary dark:border-gray-800">{concept.details}</p></div>
+            </article>)}
+          </div>
+        </div>
+      </section>
+
+
+      {/* OFFRES */}
+      <section className={offerStyles.section} aria-labelledby="site-ecommerce-offers-title">
+        <div className={offerStyles.heading}>
+          <p className={offerStyles.eyebrow}>Nos formules · Site e-commerce à Abidjan</p>
+          <h2 id="site-ecommerce-offers-title">Une formule adaptée à votre activité et à vos objectifs</h2>
+          <p>Le périmètre définitif est ajusté après un échange sur vos besoins, vos contenus et vos outils existants. Nous concevons votre site e-commerce à Abidjan autour de votre activité et de vos clients.</p>
+        </div>
+        <div className={offerStyles.grid}>
+          {offers.map((offer, index) => {
+            const Icon = [ShoppingBag, LayoutDashboard, Globe2][index];
+            return (
+              <article key={offer.name} className={`${offerStyles.board} ${offer.featured ? offerStyles.featured : ''}`}>
+                {offer.featured && <span className={offerStyles.badge}>RECOMMANDÉE</span>}
+                <span className={offerStyles.ticket}>0{index + 1} / {offer.name.toUpperCase()}</span>
+                <Icon className={offerStyles.icon} size={32} strokeWidth={1.25} aria-hidden="true" />
+                <h3>{offer.name}</h3>
+                <p className={offerStyles.audience}>{offer.audience}</p>
+                <span className={offerStyles.rule} aria-hidden="true" />
+                <ul>{offer.items.map(item => <li key={item}><CheckCircle2 size={18} aria-hidden="true" /><span>{item}</span></li>)}</ul>
+                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={offerStyles.button}>Échanger sur cette offre <MessageCircle size={18} aria-hidden="true" /></a>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* MÉTHODE */}
+      <section id="methode" className={offerStyles.method} aria-labelledby="site-ecommerce-method-title">
+        <div className={offerStyles.heading}>
+          <p className={offerStyles.eyebrow}>Le carnet de fabrication</p>
+          <h2 id="site-ecommerce-method-title">De votre vision à la mise en ligne</h2>
+          <p>Un accompagnement structuré pour construire un site fidèle à votre activité.</p>
+        </div>
+        <div className={offerStyles.methodGrid}>
+          {processSteps.map((step, index) => {
+            const Icon = [ClipboardList, PencilRuler, Code2, Send][index];
+            return <article className={offerStyles.step} key={step.title}>
+              <span className={offerStyles.stepNumber}>ÉTAPE 0{index + 1}</span>
+              <Icon size={38} strokeWidth={1.25} aria-hidden="true" />
+              <h3>{step.title}</h3><p>{step.description}</p>
+            </article>;
+          })}
         </div>
       </section>
 
@@ -654,24 +306,7 @@ export default function EcommerceWebsitePageClient() {
         </div>
       </section>
 
-      {/* CTA FINAL */}
-      <section className="bg-brand-primary px-4 py-24 text-white sm:py-28">
-        <div className="container mx-auto max-w-4xl text-center">
-          <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-white/75">Votre catalogue est prêt à aller plus loin</span>
-          <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">Créons une boutique qui donne envie d’acheter et de revenir</h2>
-          <p className="mx-auto mt-6 max-w-2xl font-kanit text-lg leading-relaxed text-white/85 sm:text-xl">
-            Échangeons sur vos produits, vos clients, vos moyens de paiement et l’organisation nécessaire pour vendre efficacement en ligne.
-          </p>
-          <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-8 py-3.5 font-kanit font-bold text-brand-primary shadow-lg transition hover:bg-gray-100">
-              Parler à un expert <MessageCircle size={19} />
-            </a>
-            <Link href="/contact" className="inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-white/35 px-8 py-3.5 font-kanit font-bold text-white transition hover:bg-white/10">
-              Nous envoyer votre brief
-            </Link>
-          </div>
-        </div>
-      </section>
+      <AtelierFinalCTA whatsappHref={whatsappHref} />
     </main>
   );
 }

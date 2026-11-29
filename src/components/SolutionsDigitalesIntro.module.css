@@ -1,0 +1,34 @@
+.section {
+  padding: 28px 0;
+  scroll-margin-top: 80px;
+  background: radial-gradient(#1a1a1a0b .6px, transparent .6px), #f4f6f8;
+  background-size: 8px 8px;
+  color: #17191c;
+}
+.layout { position: relative; width: min(1240px, calc(100% - 48px)); margin: auto; padding: 60px 145px 64px; }
+.copy { position: relative; z-index: 1; text-align: center; }
+.eyebrow { font-size: .8125rem; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; color: #b42a36; margin: 0 0 16px; }
+.copy h2 { font-family: var(--font-urbanist-loaded),sans-serif; font-size: clamp(1.8rem,2.6vw,2.45rem); line-height: 1.17; letter-spacing: -.025em; font-weight: 600; color: #17191c; margin: 0; text-wrap: balance; }
+.copy h2 em { font-style: normal; color: #E63946; }
+.description { font-size: 1.0625rem; line-height: 1.8; color: #3d4148; margin: 23px auto 0; max-width: 880px; }
+.note { position: absolute; display: block; max-width: 124px; padding: 10px 11px; background: #fff; border: 1px solid #dedfe2; color: #24272b; font-size: .75rem; font-style: italic; line-height: 1.4; text-align: center; border-radius: 1px 1px 5px 1px; box-shadow: 1px 3px 5px #1a1a1a16; }
+.note::before { content: ""; position: absolute; top: -5px; left: calc(50% - 12px); width: 24px; height: 9px; background: #E63946a6; transform: rotate(-4deg); }
+.note1 { left: 4px; top: 43px; transform: rotate(-6deg); }
+.note2 { right: 8px; top: 38px; transform: rotate(5deg); }
+.note3 { left: 17px; top: 48%; transform: rotate(4deg); }
+.note4 { right: 3px; top: 48%; transform: rotate(-4deg); }
+.note5 { left: calc(50% - 60px); bottom: 6px; transform: rotate(-3deg); }
+@media(max-width:1000px) {
+  .section { padding: 36px 0; }
+  .layout { padding: 0; width: calc(100% - 48px); }
+  .notes { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 30px; padding: 7px 3px; }
+  .note { position: relative; inset: auto; max-width: none; padding: 8px 11px; }
+}
+@media(max-width:700px) {
+  .layout { width: calc(100% - 36px); }
+  .copy h2 { font-size: clamp(1.65rem,6.2vw,2.15rem); }
+  .description { font-size: 1rem; line-height: 1.75; margin-top: 20px; }
+  .eyebrow { font-size: .75rem; }
+  .notes { gap: 13px 10px; margin-top: 24px; }
+  .note { font-size: .75rem; padding: 7px 9px; }
+}

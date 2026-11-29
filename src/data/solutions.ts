@@ -27,7 +27,7 @@ export const solutions: Solution[] = [
   {
     slug: "gestion-scolaire",
     title: "Gestion Scolaire",
-    image: "/images/gestion-scolaire.jpg", // ⚠️ Remplace par ton vrai fichier image
+    image: "/dashboard-gestion-scolaire.png",
     accroche: "Automatisez vos tâches administratives et gardez le contrôle sur votre établissement scolaire depuis une seule plateforme.",
     problemeResolu: "<p>Gestion complexe des inscriptions et dossiers élèves</p><p>Suivi difficile des présences et absences</p><p>Communication laborieuse avec les parents</p><p>Facturation et recouvrement chronophages</p>",
     publicCible: "<p>Écoles primaires et secondaires</p><p>Établissements privés</p><p>Centres de formation</p><p>Universités et grandes écoles</p>",
@@ -38,7 +38,7 @@ export const solutions: Solution[] = [
   {
     slug: "gestion-asso",
     title: "Gestion Asso",
-    image: "/images/gestion-asso.jpg", // ⚠️ Remplace par ton vrai fichier image
+    image: "/dashboard-gestion-asso.png",
     accroche: "Centralisez la gestion de votre association, simplifiez l'adhésion et pilotez votre impact social efficacement.",
     problemeResolu: "<p>Liste d'adhérents éparpillée dans Excel</p><p>Cotisations difficiles à suivre et relancer</p><p>Communication inefficace avec les membres</p><p>Rapports d'activité longs à produire</p>",
     publicCible: "<p>Associations loi 1901</p><p>ONG et organisations caritatives</p><p>Clubs sportifs et culturels</p><p>Syndicats et groupements professionnels</p>",

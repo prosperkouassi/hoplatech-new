@@ -58,8 +58,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   productionBrowserSourceMaps: false,
+  outputFileTracingRoot: __dirname,
 
-  turbopack: {},
+  turbopack: { root: __dirname },
 
   images: {
     formats: ["image/avif", "image/webp"],

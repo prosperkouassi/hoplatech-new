@@ -5,15 +5,15 @@ const pageUrl =
   'https://alteractweb.com/solutions-digitales/site-web-restaurant';
 
 export const metadata: Metadata = {
-  title: "Création site web pour restaurant en Côte d’Ivoire | AlteractWeb",
+  title: "Création site web pour restaurant à Abidjan | AlteractWeb",
   description:
-    "Création de sites web pour restaurants en Côte d’Ivoire : menu digital, réservation de table, commande en ligne, mobile et SEO local avec AlteractWeb.",
+    "Création de sites web pour restaurants à Abidjan : carte en ligne, réservation de table, parcours mobile et référencement local avec AlteractWeb.",
   alternates: {
     canonical: pageUrl,
   },
   openGraph: {
     title:
-      "Création de site web pour restaurant en Côte d’Ivoire | AlteractWeb",
+      "Création de site web pour restaurant à Abidjan | AlteractWeb",
     description:
       "Valorisez votre restaurant, facilitez les réservations et commandes et améliorez votre visibilité avec un site conçu par AlteractWeb.",
     url: pageUrl,
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title:
-      "Création de site web pour restaurant en Côte d’Ivoire | AlteractWeb",
+      "Création de site web pour restaurant à Abidjan | AlteractWeb",
     description:
       "Menu digital, réservation, commande en ligne, expérience mobile et SEO local pour votre restaurant.",
   },
@@ -34,7 +34,7 @@ const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   '@id': `${pageUrl}#service`,
-  name: "Création de site web pour restaurant en Côte d’Ivoire",
+  name: "Création de site web pour restaurant à Abidjan",
   alternateName: [
     'Création de site internet pour restaurant',
     'Conception de site web pour restaurant',
@@ -42,11 +42,12 @@ const serviceSchema = {
   serviceType: 'Création et développement de site web pour restaurant',
   url: pageUrl,
   description:
-    "AlteractWeb conçoit des sites web pour restaurants en Côte d’Ivoire avec menu digital, réservation de table, commande en ligne, expérience mobile et optimisation du référencement naturel.",
-  areaServed: {
-    '@type': 'Country',
-    name: "Côte d’Ivoire",
-  },
+    "AlteractWeb conçoit des sites web pour restaurants à Abidjan et en Côte d’Ivoire avec carte en ligne, réservation de table, parcours mobile et référencement local.",
+  areaServed: [
+    { '@type': 'City', name: 'Abidjan' },
+    { '@type': 'City', name: 'Grand-Bassam' },
+    { '@type': 'Country', name: "Côte d’Ivoire" },
+  ],
   provider: {
     '@type': 'Organization',
     '@id': 'https://alteractweb.com/#organization',

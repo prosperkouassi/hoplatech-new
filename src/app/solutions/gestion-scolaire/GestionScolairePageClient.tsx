@@ -2,6 +2,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -12,7 +13,7 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function GestionScolairePageClient() {
+export default function GestionScolairePageClient({ breadcrumbs }: { breadcrumbs: React.ReactNode }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const panelsRef = useRef<Array<HTMLDivElement | null>>([]);
@@ -69,6 +70,7 @@ export default function GestionScolairePageClient() {
 
       {/* HERO SECTION */}
       <section className="relative isolate flex min-h-[90vh] items-center overflow-hidden px-4 pb-20 pt-28 md:pb-24 md:pt-32">
+        <div className="absolute inset-x-0 top-5 z-10">{breadcrumbs}</div>
 
         {/* Fond dégradé */}
         <div
@@ -231,10 +233,14 @@ export default function GestionScolairePageClient() {
 
             <div className="relative w-full max-w-[680px] transition-transform duration-700 ease-out group-hover:-translate-y-2">
               <div className="overflow-hidden rounded-[24px] border border-white/90 bg-white/70 p-2 shadow-[0_30px_90px_rgba(18,18,18,0.18)] backdrop-blur-xl sm:p-3">
-                <img
+                <Image
                   src="/dashboard-gestion-scolaire.png"
                   alt="Bannière gestion scolaire"
-                  className="relative w-full rounded-[17px] border border-gray-100 object-cover"
+                  width={1672}
+                  height={941}
+                  sizes="(max-width: 639px) calc(100vw - 50px), (max-width: 711px) calc(100vw - 58px), (max-width: 1023px) 654px, (max-width: 1311px) calc(55vw - 79px), 643px"
+                  loading="eager"
+                  className="relative h-auto w-full rounded-[17px] border border-gray-100 object-cover"
                 />
               </div>
             </div>

@@ -105,6 +105,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
 
+    {
+      url: `${siteUrl}/maintenance-site-web`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${siteUrl}/gestion-web-deleguee`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+
     // Informations légales
     {
       url: `${siteUrl}/politique-confidentialite`,

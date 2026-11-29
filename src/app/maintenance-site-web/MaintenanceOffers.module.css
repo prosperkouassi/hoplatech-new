@@ -1,0 +1,83 @@
+section.section {
+  padding-inline: 0;
+}
+
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 4px;
+  border: 1px solid #dfcfc8;
+  border-radius: 5px;
+  background: #fff9f7;
+}
+
+.switch button {
+  min-height: 48px;
+  padding: 9px 15px;
+  border-radius: 5px;
+  color: #1a1a1a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.switch button:hover {
+  background: #f5e7e2;
+}
+
+.switch button[aria-pressed="true"] {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.switch button:focus-visible {
+  outline: 3px solid #1a1a1a;
+  outline-offset: 2px;
+}
+
+.technology {
+  margin: 14px 0 44px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.price strong {
+  font-family: var(--font-urbanist-loaded), sans-serif;
+  font-size: clamp(28px, 2.6vw, 40px);
+  font-weight: 750;
+  line-height: 1.1;
+}
+
+.conditions {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.section :is(.badge, .button) {
+  background: #c92b39;
+}
+
+.section .button:hover {
+  background: #b92330;
+}
+
+@media (max-width: 639px) {
+  .switch button span {
+    display: none;
+  }
+}

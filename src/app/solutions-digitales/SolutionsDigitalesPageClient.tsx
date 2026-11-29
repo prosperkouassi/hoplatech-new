@@ -2,17 +2,21 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import SolutionsDigitalesHero from '@/components/SolutionsDigitalesHero';
+import SolutionsDigitalesIntro from '@/components/SolutionsDigitalesIntro';
+import SolutionsHotelOffer from '@/components/SolutionsHotelOffer';
+import SolutionsRestaurantOffer from '@/components/SolutionsRestaurantOffer';
+import SolutionsTourismOffer from '@/components/SolutionsTourismOffer';
+import SolutionsCustomOffer from '@/components/SolutionsCustomOffer';
+import AtelierFinalCTA from '@/components/AtelierFinalCTA';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowRight,
   Building2,
-  CheckCircle2,
-  ChevronRight,
   Globe2,
   Hotel,
   Map,
-  MessageCircle,
   Palette,
   ShoppingBag,
   Smartphone,
@@ -220,98 +224,20 @@ const principles = [
   },
 ];
 
-function OfferCard({ offer, index }: { offer: DigitalOffer; index: number }) {
-  const Icon = offer.icon;
-  const reverse = index % 2 === 1;
-
-  return (
-    <article
-      className={`offer-card grid overflow-hidden rounded-[2rem] border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-[#191919] lg:grid-cols-2 ${
-        reverse ? 'lg:[&>*:first-child]:order-2' : ''
-      }`}
-    >
-      <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
-        <div className="flex items-center gap-3">
-          <span className="font-urbanist text-sm font-bold text-gray-400">{offer.number}</span>
-          <span className="font-kanit text-xs font-bold uppercase tracking-[0.16em] text-brand-primary">
-            {offer.eyebrow}
-          </span>
-        </div>
-        <h3 className="mt-5 font-urbanist text-3xl font-bold sm:text-4xl">{offer.title}</h3>
-        <p className="mt-5 font-kanit text-lg leading-relaxed text-gray-600 dark:text-gray-400">
-          {offer.description}
-        </p>
-        <ul className="mt-7 grid gap-3 sm:grid-cols-2">
-          {offer.outcomes.map((outcome) => (
-            <li key={outcome} className="flex items-start gap-2.5 font-kanit text-sm text-gray-700 dark:text-gray-300">
-              <CheckCircle2 size={17} className="mt-0.5 flex-shrink-0 text-brand-primary" />
-              <span>{outcome}</span>
-            </li>
-          ))}
-        </ul>
-        <Link
-          href={offer.href}
-          aria-label={`Découvrir l’offre ${offer.title}`}
-          className="mt-8 inline-flex min-h-12 w-fit items-center justify-center gap-2 rounded-lg bg-brand-primary px-6 py-3 font-kanit font-bold text-white transition hover:bg-red-600"
-        >
-          Explorer cette offre <ArrowRight size={18} />
-        </Link>
-      </div>
-
-      <div className={`relative flex min-h-[360px] items-center justify-center overflow-hidden bg-gradient-to-br ${offer.accent} p-7 sm:p-10`}>
-        <div className="absolute inset-0 opacity-15 [background-image:linear-gradient(rgba(255,255,255,.8)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.8)_1px,transparent_1px)] [background-size:40px_40px]" />
-        <div className="relative w-full max-w-md rounded-3xl border border-white/30 bg-[#111113]/90 p-5 text-white shadow-2xl backdrop-blur-md sm:p-6">
-          <div className="flex items-center justify-between border-b border-white/10 pb-4">
-            <div>
-              <p className="font-kanit text-[10px] uppercase tracking-[0.18em] text-white/45">AlteractWeb</p>
-              <p className="mt-1 font-urbanist text-lg font-bold">{offer.previewTitle}</p>
-            </div>
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10">
-              <Icon size={24} />
-            </div>
-          </div>
-          <div className="mt-5 grid grid-cols-3 gap-3">
-            {offer.previewItems.map((item) => (
-              <div key={item.label} className="rounded-2xl bg-white/[0.07] p-3 sm:p-4">
-                <p className="font-kanit text-[10px] text-white/45">{item.label}</p>
-                <p className="mt-2 break-words font-urbanist text-sm font-bold sm:text-base">{item.value}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-4 rounded-2xl bg-white/[0.07] p-4">
-            <div className="flex items-end gap-2">
-              {[42, 64, 48, 82, 70, 92, 76].map((height, barIndex) => (
-                <span
-                  key={barIndex}
-                  className="flex-1 rounded-t-md bg-white/25"
-                  style={{ height: `${height}px` }}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-  );
+function OfferCard({ offer }: { offer: DigitalOffer; index: number }) {
+  if (offer.href === '/solutions-digitales/site-web-hotel') return <SolutionsHotelOffer />;
+  if (offer.href === '/solutions-digitales/site-web-restaurant') return <SolutionsRestaurantOffer />;
+  if (offer.href === '/solutions-digitales/auberge-citytours') return <SolutionsTourismOffer />;
+  return <SolutionsCustomOffer href={offer.href} />;
 }
 
 export default function SolutionsDigitalesPageClient() {
-  const heroRef = useRef<HTMLElement>(null);
   const offerRefs = useRef<HTMLDivElement[]>([]);
 
   useEffect(() => {
     const media = gsap.matchMedia();
 
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      const heroElements = heroRef.current?.querySelectorAll('[data-hero-item]');
-      if (heroElements?.length) {
-        gsap.fromTo(
-          heroElements,
-          { y: 28, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.75, stagger: 0.1, ease: 'power2.out' },
-        );
-      }
-
       offerRefs.current.filter(Boolean).forEach((container) => {
         const cards = container.querySelectorAll('.offer-card');
         cards.forEach((card) => {
@@ -341,57 +267,17 @@ export default function SolutionsDigitalesPageClient() {
   return (
     <main className="overflow-x-clip bg-white text-brand-dark dark:bg-brand-dark dark:text-white">
       {/* HERO */}
-      <section ref={heroRef} className="relative overflow-hidden bg-[#0f0f10] px-4 py-24 text-white sm:py-28 lg:py-32">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_22%,rgba(247,64,57,0.24),transparent_35%),radial-gradient(circle_at_18%_82%,rgba(212,61,73,0.15),transparent_32%)]" />
-        <div className="absolute inset-0 opacity-[0.06] [background-image:linear-gradient(rgba(255,255,255,.8)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.8)_1px,transparent_1px)] [background-size:48px_48px]" />
-        <div className="container relative z-10 mx-auto max-w-6xl">
-          <div className="mx-auto max-w-4xl text-center">
-            <span data-hero-item className="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 font-kanit text-xs font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
-              Des solutions digitales pensées pour votre activité
-            </span>
-            <h1 data-hero-item className="mt-6 font-urbanist text-4xl font-bold leading-[1.08] text-white sm:text-5xl lg:text-6xl">
-              Donnez à votre projet une expérience digitale{' '}
-              <span className="bg-gradient-to-r from-brand-primary to-brand-secondary bg-clip-text text-transparent">vraiment adaptée</span>
-            </h1>
-            <p data-hero-item className="mx-auto mt-6 max-w-3xl font-kanit text-lg leading-relaxed text-white/80 sm:text-xl">
-              AlteractWeb conçoit des sites et applications qui valorisent votre marque, simplifient les parcours et transforment vos objectifs en outils concrets.
-            </p>
-            <div data-hero-item className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-              <a href="#nos-offres" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-primary px-7 py-3.5 font-kanit font-bold text-white shadow-lg transition hover:bg-red-600">Découvrir nos offres <ChevronRight size={18} /></a>
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 px-7 py-3.5 font-kanit font-bold text-white backdrop-blur-sm transition hover:bg-white/20">Parler de votre projet <MessageCircle size={18} /></a>
-            </div>
-            <div data-hero-item className="mt-9 flex flex-wrap justify-center gap-x-7 gap-y-3 font-kanit text-sm text-white/70">
-              {['Sur mesure', 'Responsive', 'SEO intégré', 'Accompagnement complet'].map((item) => <span key={item} className="flex items-center gap-2"><CheckCircle2 size={16} className="text-brand-secondary" />{item}</span>)}
-            </div>
-          </div>
-
-          <div data-hero-item className="mt-16 grid gap-4 sm:grid-cols-3">
-            {[
-              { value: '7 offres', label: 'pour couvrir vos besoins digitaux' },
-              { value: '2 univers', label: 'sectoriel et création sur mesure' },
-              { value: '1 équipe', label: 'du cadrage à la mise en ligne' },
-            ].map((stat) => (
-              <div key={stat.value} className="rounded-2xl border border-white/10 bg-white/[0.05] p-6 text-center backdrop-blur-sm"><p className="font-urbanist text-2xl font-bold">{stat.value}</p><p className="mt-2 font-kanit text-sm text-white/55">{stat.label}</p></div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <SolutionsDigitalesHero whatsappHref={whatsappHref} />
 
       {/* INTRODUCTION */}
-      <section id="nos-offres" className="px-4 py-24 sm:py-28">
-        <div className="container mx-auto max-w-4xl text-center">
-          <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Nos solutions digitales</span>
-          <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Une expertise adaptée à votre secteur et à votre ambition</h2>
-          <p className="mx-auto mt-6 max-w-3xl font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Choisissez une offre spécialisée ou construisons ensemble une solution sur mesure autour de votre marque, de vos utilisateurs et de vos objectifs.</p>
-        </div>
-      </section>
+      <SolutionsDigitalesIntro />
 
       {/* HÔTELLERIE & TOURISME */}
       <section className="bg-gray-50 px-4 py-24 dark:bg-[#121212] sm:py-28">
         <div className="container mx-auto max-w-6xl">
           <div className="grid gap-8 lg:grid-cols-[.72fr_1.28fr] lg:items-end">
-            <div><span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Hôtellerie & Tourisme</span><h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Transformez la découverte en réservation</h2></div>
-            <p className="font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Des expériences digitales pensées pour présenter les lieux, inspirer confiance et permettre aux voyageurs comme aux clients locaux de passer facilement à l’action.</p>
+            <div><span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Hôtellerie & Tourisme</span><h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">De la découverte de votre établissement à la réservation</h2></div>
+            <p className="font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Hôtels, restaurants, auberges et acteurs du tourisme à Abidjan et en Côte d’Ivoire : nous dessinons des sites web autour de votre établissement et de l’expérience que vous proposez. Montrer les lieux, donner envie de venir et faciliter le contact : chaque détail prépare la prochaine visite.</p>
           </div>
           <div ref={(element) => { if (element) offerRefs.current[0] = element; }} className="mt-14 space-y-8">
             {hospitalityOffers.map((offer, index) => <OfferCard key={offer.href} offer={offer} index={index} />)}
@@ -429,17 +315,7 @@ export default function SolutionsDigitalesPageClient() {
       </section>
 
       {/* CTA FINAL */}
-      <section className="bg-brand-primary px-4 py-24 text-white sm:py-28">
-        <div className="container mx-auto max-w-4xl text-center">
-          <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-white/75">Votre projet mérite la bonne solution</span>
-          <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">Prêt à construire une expérience digitale adaptée à votre activité ?</h2>
-          <p className="mx-auto mt-6 max-w-2xl font-kanit text-lg leading-relaxed text-white/85 sm:text-xl">Échangeons sur vos objectifs et identifions l’offre AlteractWeb la plus pertinente pour votre projet.</p>
-          <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-            <Link href="/contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-8 py-3.5 font-kanit font-bold text-brand-primary shadow-lg transition hover:bg-gray-100">Nous présenter votre projet <ArrowRight size={18} /></Link>
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-white/35 px-8 py-3.5 font-kanit font-bold text-white transition hover:bg-white/10">Parler à un expert sur WhatsApp <MessageCircle size={18} /></a>
-          </div>
-        </div>
-      </section>
+      <AtelierFinalCTA whatsappHref={whatsappHref} />
     </main>
   );
 }

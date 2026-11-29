@@ -6,6 +6,10 @@
 /* Configuration du Dark Mode natif Tailwind v4 */
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --site-header-height: calc(4rem + 1px);
+}
+
 @theme {
   /* Polices auto-hébergées et optimisées par next/font */
   --font-urbanist: var(--font-urbanist-loaded), sans-serif;

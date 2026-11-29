@@ -472,7 +472,6 @@ export async function POST(
 
     let emailSent = false;
     let smtpStatus = "not_attempted";
-    let smtpError: string | null = null;
     let smtpMessageId: string | null = null;
 
     try {
@@ -900,10 +899,6 @@ Retrouvez également cette demande dans le back-office AlteractWeb.
       );
     } catch (emailError) {
       smtpStatus = "error";
-      smtpError =
-        emailError instanceof Error
-          ? emailError.message
-          : "Erreur SMTP inconnue";
       /*
        * L'enregistrement MySQL a déjà réussi.
        * On ne renvoie donc PAS une erreur au visiteur.
@@ -929,7 +924,7 @@ Retrouvez également cette demande dans le back-office AlteractWeb.
           sent: emailSent,
           status: smtpStatus,
           messageId: smtpMessageId,
-          error: smtpError,
+          error: smtpStatus === "error" ? "Notification indisponible." : null,
         },
       },
       {

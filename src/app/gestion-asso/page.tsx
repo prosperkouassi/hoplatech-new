@@ -4,6 +4,7 @@
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import Breadcrumbs from '@/components/Breadcrumbs';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { 
@@ -59,6 +60,9 @@ export default function GestionAssoPage() {
       
       {/* --- HERO SECTION --- */}
       <section className="relative pt-32 pb-20 px-4 min-h-[90vh] flex items-center">
+        <div className="absolute inset-x-0 top-5 z-10">
+          <Breadcrumbs pathname="/gestion-asso" />
+        </div>
         <div className="container mx-auto max-w-6xl grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-8 animate-fade-in-up">
             <span className="inline-block py-1 px-3 rounded-full bg-red-50 dark:bg-red-900/20 text-brand-primary text-xs font-bold tracking-wider uppercase border border-red-100 dark:border-red-800">
@@ -112,7 +116,7 @@ export default function GestionAssoPage() {
             <div className="relative bg-gray-50 dark:bg-[#1a1a1a] rounded-2xl border border-gray-200 dark:border-gray-800 p-4 shadow-2xl transform group-hover:-translate-y-2 transition-transform duration-500">
               <div className="aspect-video rounded-xl bg-white dark:bg-[#2a2a2a] flex items-center justify-center overflow-hidden">
                 <Image
-                  src="/images/dashboard-gestion-asso.png"
+                  src="/dashboard-gestion-asso.png"
                   alt="Tableau de bord gestion associative"
                   width={1200}
                   height={800}

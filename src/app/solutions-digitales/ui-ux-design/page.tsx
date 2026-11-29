@@ -5,14 +5,14 @@ const pageUrl =
   'https://alteractweb.com/solutions-digitales/ui-ux-design';
 
 export const metadata: Metadata = {
-  title: "Agence UI/UX Design Côte d’Ivoire & Figma | AlteractWeb",
+  title: "Agence UI/UX Design à Abidjan & Figma | AlteractWeb",
   description:
-    "Agence UI/UX Design en Côte d’Ivoire : wireframes, maquettes Figma, prototypes web et mobile, design systems et handoff développeur avec AlteractWeb.",
+    "Agence UI/UX Design à Abidjan : wireframes, maquettes Figma, prototypes web et mobile, design systems et handoff développeur avec AlteractWeb.",
   alternates: {
     canonical: pageUrl,
   },
   openGraph: {
-    title: "Agence UI/UX Design en Côte d’Ivoire | AlteractWeb",
+    title: "Agence UI/UX Design à Abidjan | AlteractWeb",
     description:
       "Transformez votre idée en interface web ou mobile claire et prête à être développée grâce à notre expertise UX/UI et Figma.",
     url: pageUrl,
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Agence UI/UX Design en Côte d’Ivoire | AlteractWeb",
+    title: "Agence UI/UX Design à Abidjan | AlteractWeb",
     description:
       "UX Design, UI Design, wireframes, maquettes Figma, prototypes et design systems pour vos produits digitaux.",
   },
@@ -32,7 +32,7 @@ const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   '@id': `${pageUrl}#service`,
-  name: "UI/UX Design et conception Figma en Côte d’Ivoire",
+  name: "UI/UX Design et conception Figma à Abidjan",
   alternateName: [
     'Agence UI/UX Design',
     'Conception UX/UI',
@@ -42,10 +42,11 @@ const serviceSchema = {
   url: pageUrl,
   description:
     "AlteractWeb conçoit à Abidjan et en Côte d’Ivoire des interfaces UX/UI pour sites web, applications mobiles et produits digitaux avec wireframes, maquettes Figma, prototypes et design systems.",
-  areaServed: {
-    '@type': 'Country',
-    name: "Côte d’Ivoire",
-  },
+  areaServed: [
+    { '@type': 'City', name: 'Abidjan' },
+    { '@type': 'City', name: 'Grand-Bassam' },
+    { '@type': 'Country', name: "Côte d’Ivoire" },
+  ],
   provider: {
     '@type': 'Organization',
     '@id': 'https://alteractweb.com/#organization',

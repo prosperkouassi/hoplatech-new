@@ -1,0 +1,6 @@
+@media (1050px < width <= 1320px) {
+  .frame.frame {
+    max-width: 108%;
+    margin-left: -4%;
+  }
+}

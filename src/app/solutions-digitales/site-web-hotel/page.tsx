@@ -5,10 +5,10 @@ const pageUrl =
   'https://alteractweb.com/solutions-digitales/site-web-hotel';
 
 export const metadata: Metadata = {
-  title: "Création site web pour hôtel en Côte d’Ivoire | AlteractWeb",
+  title: "Création de site web pour hôtel à Abidjan | AlteractWeb",
 
   description:
-    "Création de sites web pour hôtels en Côte d’Ivoire : chambres, réservation directe, SEO hôtelier, mobile et espace de gestion. Découvrez AlteractWeb.",
+    "Création de sites web pour hôtels à Abidjan : chambres, réservation directe, SEO hôtelier, mobile et espace de gestion. Découvrez AlteractWeb.",
 
   alternates: {
     canonical: pageUrl,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     title:
-      "Création de site web pour hôtel en Côte d’Ivoire | AlteractWeb",
+      "Création de site web pour hôtel à Abidjan | AlteractWeb",
 
     description:
       "Valorisez votre hôtel, développez vos réservations directes et améliorez votre visibilité avec un site hôtelier conçu par AlteractWeb.",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
 
     title:
-      "Création de site web pour hôtel en Côte d’Ivoire | AlteractWeb",
+      "Création de site web pour hôtel à Abidjan | AlteractWeb",
 
     description:
       "Site hôtelier, réservation directe, expérience mobile et référencement local : développez la présence digitale de votre hôtel avec AlteractWeb.",
@@ -44,7 +44,7 @@ const serviceSchema = {
 
   '@id': `${pageUrl}#service`,
 
-  name: "Création de site web pour hôtel en Côte d’Ivoire",
+  name: "Création de site web pour hôtel à Abidjan",
 
   alternateName: [
     'Création de site internet pour hôtel',
@@ -56,7 +56,7 @@ const serviceSchema = {
   url: pageUrl,
 
   description:
-    "AlteractWeb conçoit des sites web pour hôtels en Côte d’Ivoire avec présentation des chambres, réservation directe, expérience mobile et optimisation du référencement naturel.",
+    "AlteractWeb conçoit des sites web pour hôtels à Abidjan et en Côte d’Ivoire avec présentation des chambres, réservation directe, expérience mobile et optimisation du référencement naturel.",
 
   areaServed: {
     '@type': 'Country',

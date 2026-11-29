@@ -1,9 +1,16 @@
 // src/app/merci/page.tsx
 import Link from 'next/link';
+import type { Metadata } from 'next';
+import Breadcrumbs from '@/components/Breadcrumbs';
+
+export const metadata: Metadata = { robots: { index: false, follow: true } };
 
 export default function MerciPage() {
   return (
-    <main className="min-h-[80vh] flex items-center justify-center px-4 bg-white dark:bg-brand-dark">
+    <main className="relative min-h-[80vh] flex items-center justify-center px-4 pt-16 bg-white dark:bg-brand-dark">
+      <div className="absolute inset-x-0 top-5">
+        <Breadcrumbs pathname="/merci" />
+      </div>
       <div className="text-center max-w-2xl">
         
         {/* Icône de succès animée */}
@@ -26,7 +33,7 @@ export default function MerciPage() {
             href="/" 
             className="px-8 py-4 bg-brand-dark dark:bg-white text-white dark:text-brand-dark font-bold rounded-lg hover:scale-105 transition-transform shadow-lg font-kanit"
           >
-            Retour à l'accueil
+            Retour à l&apos;accueil
           </Link>
           <Link 
             href="/solutions" 

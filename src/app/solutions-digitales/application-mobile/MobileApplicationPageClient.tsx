@@ -1,7 +1,12 @@
 'use client';
 
+import AtelierPageHero from '@/components/AtelierPageHero';
+
 import { useEffect, useRef } from 'react';
+import { atelierBoardSizes } from "@/components/AtelierWorkbench";
+import Image from 'next/image';
 import Link from 'next/link';
+import atelier from './MobileAtelier.module.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
@@ -17,7 +22,6 @@ import {
   Code2,
   CreditCard,
   Gauge,
-  Globe2,
   Layers,
   MapPin,
   MessageCircle,
@@ -32,7 +36,6 @@ import {
   Sparkles,
   Store,
   Users,
-  WifiOff,
 } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -44,58 +47,58 @@ const expertiseSteps = [
   {
     number: '01',
     icon: Layers,
-    title: 'Découverte et cadrage du MVP',
+    title: 'Écouter avant de dessiner',
     description:
-      'Nous analysons votre activité, vos utilisateurs et les problèmes à résoudre afin de prioriser les fonctionnalités réellement utiles au lancement.',
+      'Tout commence par une situation concrète : un client qui attend un service, une équipe qui répète une tâche. Nous identifions ce qui doit devenir plus simple et définissons un premier produit utile.',
   },
   {
     number: '02',
     icon: Sparkles,
-    title: 'UX/UI et prototype interactif',
+    title: 'Imaginer le premier parcours',
     description:
-      'Les parcours, l’architecture de l’information et les interfaces sont conçus puis validés dans un prototype cliquable avant le développement.',
+      'Nous traçons le chemin de l’utilisateur, de sa première ouverture jusqu’à son action essentielle. Un prototype cliquable permet de tester ce parcours avant de le développer.',
   },
   {
     number: '03',
     icon: Settings2,
-    title: 'Architecture technique',
+    title: 'Choisir des fondations durables',
     description:
-      'Nous définissons la technologie, les données, le back-end et les environnements adaptés aux performances et aux évolutions attendues.',
+      'Derrière les écrans, nous préparons les données, les accès et les connexions nécessaires à une application fiable et capable d’évoluer.',
   },
   {
     number: '04',
     icon: Code2,
-    title: 'Développement itératif',
+    title: 'Donner vie au produit',
     description:
-      'L’application est construite par cycles afin de valider progressivement les fonctionnalités et de conserver un code maintenable.',
+      'Nous développons par étapes visibles : chaque version permet de vérifier un usage, recueillir vos retours et ajuster la suite.',
   },
   {
     number: '05',
     icon: Plug,
-    title: 'API et services connectés',
+    title: 'Relier les bons services',
     description:
-      'Paiement, cartographie, messagerie, CRM ou outils métiers sont connectés lorsqu’ils disposent d’interfaces compatibles et sécurisées.',
+      'Paiement, carte, messagerie ou outil métier trouvent leur place dans le parcours lorsque leur intégration apporte un service utile et compatible.',
   },
   {
     number: '06',
     icon: Bug,
-    title: 'Tests et assurance qualité',
+    title: 'Éprouver chaque geste',
     description:
-      'Nous vérifions les parcours, la compatibilité, les performances et la sécurité avant de corriger et d’optimiser chaque version.',
+      'Avant le lancement, nous parcourons l’application comme vos utilisateurs : nous vérifions les écrans, les appareils, les erreurs et la protection des données.',
   },
   {
     number: '07',
     icon: Rocket,
-    title: 'Publication et lancement',
+    title: 'Accompagner la première ouverture',
     description:
-      'Nous préparons les éléments nécessaires aux stores, la configuration analytique et la mise en production de l’application.',
+      'Nous préparons les fiches des stores et la mise en ligne, puis accompagnons les premiers utilisateurs dans la découverte du service.',
   },
   {
     number: '08',
     icon: RefreshCw,
-    title: 'Maintenance et évolutions',
+    title: 'Écouter après le lancement',
     description:
-      'Après le lancement, les retours utilisateurs et les objectifs métier nourrissent les corrections et les futures versions.',
+      'Les usages réels et vos retours indiquent ce qu’il faut corriger, améliorer ou ajouter dans les prochaines versions.',
   },
 ];
 
@@ -318,125 +321,75 @@ export default function MobileApplicationPageClient() {
   }, []);
 
   return (
-    <main className="overflow-x-clip bg-white text-brand-dark dark:bg-brand-dark dark:text-white">
+    <main className={`${atelier.page} overflow-x-clip bg-white text-brand-dark dark:bg-brand-dark dark:text-white`}>
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[#0f0f10] px-4 py-24 text-white sm:py-28 lg:min-h-[calc(100svh-4rem)] lg:py-32">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_24%,rgba(247,64,57,0.24),transparent_35%),radial-gradient(circle_at_18%_82%,rgba(212,61,73,0.16),transparent_32%)]" />
-        <div className="absolute inset-0 opacity-[0.06] [background-image:linear-gradient(rgba(255,255,255,.8)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.8)_1px,transparent_1px)] [background-size:48px_48px]" />
-
-        <div className="container relative z-10 mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
-          <div>
-            <span className="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 font-kanit text-xs font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
-              Développement d’application mobile sur mesure
-            </span>
-            <h1 className="mt-6 max-w-4xl font-urbanist text-4xl font-bold leading-[1.08] text-white sm:text-5xl lg:text-6xl">
-              Développement d’application mobile en Côte d’Ivoire :{' '}
-              <span className="bg-gradient-to-r from-brand-primary to-brand-secondary bg-clip-text text-transparent">
-                transformez votre idée en solution digitale
+      <AtelierPageHero
+        pathname="/solutions-digitales/application-mobile"
+        titleId="application-mobile-title"
+        eyebrow="Sur la table de l’atelier · Application mobile"
+        title={
+          <>
+            Création d’application mobile à Abidjan&nbsp;: <em>un service qui trouve sa place dans le quotidien</em>
+          </>
+        }
+        description={<p>Transformez vos idées en applications mobiles intuitives et performantes, conçues pour répondre aux besoins de vos utilisateurs et soutenir votre croissance.</p>}
+        actions={
+          <>
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+              Parlons de votre application <ArrowRight size={18} aria-hidden="true" />
+            </a>
+            <a href="#expertise-mobile">
+              Découvrir notre approche <ChevronRight size={18} aria-hidden="true" />
+            </a>
+          </>
+        }
+        note={
+          <div className="flex flex-wrap gap-x-6 gap-y-3 font-kanit text-sm text-white/75">
+            {['iOS & Android', 'UX/UI sur mesure', 'API & back-end', 'Publication stores'].map((item) => (
+              <span key={item} className="flex items-center gap-2">
+                <CheckCircle2 size={16} aria-hidden="true" className="text-brand-secondary" />
+                {item}
               </span>
-            </h1>
-            <p className="mt-6 max-w-2xl font-kanit text-lg leading-relaxed text-white/80 sm:text-xl">
-              AlteractWeb développe des applications mobiles sur mesure en Côte d’Ivoire pour iOS et Android, conçues pour digitaliser vos services, engager vos clients et simplifier le travail de vos équipes.
-            </p>
-
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-primary px-7 py-3.5 font-kanit font-bold text-white shadow-lg transition hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black">
-                Parlons de votre application <ArrowRight size={18} />
-              </a>
-              <a href="#expertise-mobile" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 px-7 py-3.5 font-kanit font-bold text-white backdrop-blur-sm transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white">
-                Découvrir notre approche <ChevronRight size={18} />
-              </a>
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 font-kanit text-sm text-white/75">
-              {['iOS & Android', 'UX/UI sur mesure', 'API & back-end', 'Publication stores'].map((item) => (
-                <span key={item} className="flex items-center gap-2">
-                  <CheckCircle2 size={16} className="text-brand-secondary" />
-                  {item}
-                </span>
-              ))}
-            </div>
+            ))}
           </div>
-
-          <div className="relative mx-auto flex w-full max-w-xl items-center justify-center gap-4 sm:gap-7 lg:justify-end">
-            <div className="absolute inset-0 rounded-full bg-brand-primary/20 blur-3xl" />
-            <div className="relative w-[46%] max-w-[230px] -rotate-3 rounded-[2.4rem] border border-white/20 bg-[#202024] p-2 shadow-2xl">
-              <div className="overflow-hidden rounded-[2rem] bg-white text-brand-dark">
-                <div className="flex h-7 items-center justify-center bg-gray-100">
-                  <div className="h-3 w-16 rounded-full bg-[#202024]" />
-                </div>
-                <div className="bg-brand-primary p-5 text-white">
-                  <p className="font-kanit text-[10px] uppercase tracking-wider text-white/70">Bonjour</p>
-                  <p className="mt-1 font-urbanist text-lg font-bold">Votre application</p>
-                </div>
-                <div className="p-4">
-                  <div className="grid grid-cols-2 gap-3">
-                    {[
-                      { icon: CalendarDays, label: 'Réserver' },
-                      { icon: CreditCard, label: 'Payer' },
-                      { icon: MapPin, label: 'Localiser' },
-                      { icon: MessageCircle, label: 'Échanger' },
-                    ].map((item) => {
-                      const Icon = item.icon;
-                      return (
-                        <div key={item.label} className="rounded-xl bg-gray-100 p-3">
-                          <Icon size={18} className="text-brand-primary" />
-                          <p className="mt-3 font-urbanist text-xs font-bold">{item.label}</p>
-                        </div>
-                      );
-                    })}
-                  </div>
-                  <div className="mt-4 rounded-xl bg-gray-100 p-3">
-                    <div className="h-2.5 w-4/5 rounded-full bg-gray-300" />
-                    <div className="mt-2 h-2.5 w-3/5 rounded-full bg-gray-200" />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="relative mt-12 w-[42%] max-w-[210px] rotate-3 rounded-[2.3rem] border border-white/20 bg-[#202024] p-2 shadow-2xl">
-              <div className="overflow-hidden rounded-[1.9rem] bg-[#171719]">
-                <div className="flex h-7 items-center justify-center">
-                  <div className="h-3 w-14 rounded-full bg-black" />
-                </div>
-                <div className="p-4">
-                  <Bell size={23} className="text-brand-secondary" />
-                  <p className="mt-5 font-urbanist text-lg font-bold">Restez connecté</p>
-                  <p className="mt-2 font-kanit text-xs leading-relaxed text-white/55">Des services accessibles et des notifications utiles au bon moment.</p>
-                  <div className="mt-5 space-y-3">
-                    {[0, 1, 2].map((item) => (
-                      <div key={item} className="rounded-xl bg-white/[0.07] p-3">
-                        <div className="h-2.5 w-4/5 rounded-full bg-white/20" />
-                        <div className="mt-2 h-2 w-1/2 rounded-full bg-white/10" />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
+        }
+        board={
+          <Image
+            src="/images/Creation-application-mobile.webp"
+            alt="De l'idée au prototype et à la création d'une application mobile à Abidjan."
+            width={1536}
+            height={1024}
+            sizes={atelierBoardSizes}
+            loading="eager"
+          />
+        }
+        caption={
+          <div className="grid gap-1">
+            <span>Fiche projet · Application mobile</span>
+            <span>L’idée prend forme, écran après écran</span>
           </div>
-        </div>
-      </section>
+        }
+      />
 
       {/* INTRODUCTION */}
-      <section className="px-4 py-24 sm:py-28">
+      <section className={`${atelier.intro} px-4 py-24 sm:py-28`}>
         <div className="container mx-auto max-w-4xl text-center">
-          <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">De l’idée au produit digital</span>
-          <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Création d’application mobile sur mesure, de l’idée au lancement</h2>
+          <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Avant le premier écran, un besoin réel</span>
+          <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">L’application commence là où votre utilisateur en a besoin</h2>
           <div className="mx-auto mt-6 max-w-3xl space-y-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">
-            <p>AlteractWeb accompagne les TPE, PME, organisations et porteurs de projets à Abidjan et en Côte d’Ivoire dans la conception et le développement d’applications mobiles adaptées à leurs usages réels.</p>
-            <p>Designers et développeurs travaillent ensemble pour construire une solution cohérente, depuis les premiers parcours jusqu’au lancement et aux évolutions.</p>
+            <p>Une personne ouvre son téléphone parce qu’elle veut accomplir quelque chose. Notre premier travail est de comprendre cette attente : qui utilise votre service, dans quel contexte et avec quel résultat attendu ? Nous accompagnons les entreprises et porteurs de projets à Abidjan, Grand-Bassam et partout en Côte d’Ivoire.</p>
+            <p>Puis nous dessinons un premier parcours facile à comprendre, avant de construire, tester et faire évoluer l’application avec vous. Une étape après l’autre, l’idée devient un service utilisable.</p>
           </div>
         </div>
       </section>
 
       {/* EXPERTISE ANIMÉE */}
-      <section id="expertise-mobile" ref={expertiseRef} className="bg-gray-50 px-4 py-24 dark:bg-[#121212] sm:py-28 lg:py-32">
+      <section id="expertise-mobile" ref={expertiseRef} className={`${atelier.expertise} bg-gray-50 px-4 py-24 dark:bg-[#121212] sm:py-28 lg:py-32`}>
         <div className="container mx-auto grid max-w-6xl gap-14 lg:grid-cols-[320px_1fr] lg:gap-16">
           <div ref={expertiseIntroRef} className="h-fit lg:self-start">
-            <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Une réalisation maîtrisée</span>
-            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Des fondations solides à chaque étape de l’application</h2>
-            <p className="mt-6 font-kanit leading-relaxed text-gray-600 dark:text-gray-400">Le succès ne repose pas uniquement sur le code : il dépend d’un besoin bien cadré, d’une expérience claire et d’un produit capable d’évoluer.</p>
+            <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Le carnet de fabrication</span>
+            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Du premier besoin à la première utilisation</h2>
+            <p className="mt-6 font-kanit leading-relaxed text-gray-600 dark:text-gray-400">Huit étapes donnent une forme concrète à votre projet. À chaque étape, une question trouve sa réponse avant de passer à la suivante.</p>
             <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-primary px-6 py-3 font-kanit font-bold text-white transition hover:bg-red-600">
               Commençons <ArrowRight size={18} />
             </a>
@@ -461,12 +414,12 @@ export default function MobileApplicationPageClient() {
       </section>
 
       {/* TYPOLOGIES */}
-      <section className="px-4 py-24 sm:py-28">
+      <section className={`${atelier.types} px-4 py-24 sm:py-28`}>
         <div className="container mx-auto max-w-6xl">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Une solution adaptée à votre activité</span>
-            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Des applications pour vos clients comme pour vos équipes</h2>
-            <p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Nous partons du service à rendre et des usages, puis nous construisons les fonctionnalités et la technologie autour de ce besoin.</p>
+            <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Un parcours, plusieurs usages</span>
+            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">À qui votre application rendra-t-elle service ?</h2>
+            <p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Un client qui commande, une équipe en déplacement, une communauté qui échange : l’expérience commence par la personne qui utilise l’application et l’action qu’elle souhaite accomplir.</p>
           </div>
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {projectTypes.map((type) => {
@@ -484,14 +437,14 @@ export default function MobileApplicationPageClient() {
       </section>
 
       {/* FONCTIONNALITÉS */}
-      <section className="bg-[#111113] px-4 py-24 text-white sm:py-28">
+      <section className={`${atelier.features} bg-[#111113] px-4 py-24 text-white sm:py-28`}>
         <div className="container mx-auto max-w-6xl">
           <div className="grid items-end gap-8 lg:grid-cols-2">
             <div>
-              <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-secondary">Fonctionnalités et services connectés</span>
-              <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Les bons outils pour une expérience mobile complète</h2>
+              <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-secondary">Ce que l’utilisateur peut faire</span>
+              <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Des fonctions au service du parcours</h2>
             </div>
-            <p className="font-kanit text-lg leading-relaxed text-white/65">Chaque fonction est sélectionnée selon son utilité, son coût d’exploitation et sa capacité à soutenir durablement votre service.</p>
+            <p className="font-kanit text-lg leading-relaxed text-white/65">Comptes, paiement, notifications ou cartographie prennent place là où ils facilitent une action précise. Leur choix dépend de vos utilisateurs et de votre organisation.</p>
           </div>
           <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {featureGroups.map((feature) => {
@@ -509,33 +462,23 @@ export default function MobileApplicationPageClient() {
       </section>
 
       {/* PWA */}
-      <section className="px-4 py-24 sm:py-28">
+      <section className={`${atelier.pwa} px-4 py-24 sm:py-28`}>
         <div className="container mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
-          <div className="relative mx-auto w-full max-w-md">
-            <div className="absolute -inset-8 rounded-full bg-brand-primary/10 blur-3xl" />
-            <div className="relative rounded-3xl border border-gray-200 bg-gray-50 p-7 shadow-xl dark:border-gray-800 dark:bg-[#1a1a1a] sm:p-9">
-              <div className="flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-primary text-white"><Globe2 size={25} /></div>
-                <span className="rounded-full bg-brand-primary/10 px-3 py-1 font-kanit text-xs font-bold uppercase tracking-wider text-brand-primary">Alternative mobile</span>
-              </div>
-              <p className="mt-8 font-urbanist text-3xl font-bold">Progressive Web App</p>
-              <div className="mt-7 grid grid-cols-2 gap-4">
-                {[
-                  { icon: Smartphone, label: 'Installable' },
-                  { icon: WifiOff, label: 'Hors ligne limité' },
-                  { icon: Gauge, label: 'Chargement rapide' },
-                  { icon: Globe2, label: 'Sans store' },
-                ].map((item) => {
-                  const Icon = item.icon;
-                  return <div key={item.label} className="rounded-2xl bg-white p-4 dark:bg-[#252525]"><Icon size={22} className="text-brand-primary" /><p className="mt-3 font-urbanist text-sm font-bold">{item.label}</p></div>;
-                })}
-              </div>
-            </div>
+          <div className="mx-auto w-full max-w-md">
+            <Image
+              src="/images/PWA-ou-application-mobile.webp"
+              alt="Comparaison entre une Progressive Web App accessible depuis le navigateur et une application mobile iOS et Android."
+              width={1254}
+              height={1254}
+              sizes="(max-width: 480px) calc(100vw - 32px), 448px"
+              loading="lazy"
+              className={atelier.boardImage}
+            />
           </div>
           <div>
             <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Application mobile ou PWA ?</span>
-            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Choisir la solution la plus pertinente, pas la plus complexe</h2>
-            <p className="mt-6 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Une PWA offre une expérience proche d’une application depuis le navigateur, sans passage obligatoire par les stores. Elle peut accélérer un lancement lorsque l’audience utilise surtout le web mobile.</p>
+            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Quelle forme donner à votre service mobile ?</h2>
+            <p className="mt-6 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Votre utilisateur peut-il accéder au service depuis un navigateur ? A-t-il besoin des fonctions du téléphone ou d’une publication sur les stores ? Ces usages nous aident à choisir entre application iOS et Android et Progressive Web App.</p>
             <ul className="mt-7 space-y-4 font-kanit text-gray-700 dark:text-gray-300">
               {['Lancer rapidement un premier produit digital', 'Toucher une audience principalement mobile web', 'Limiter les contraintes de publication sur les stores', 'Valider un service avant d’investir dans une application plus avancée'].map((item) => (
                 <li key={item} className="flex items-start gap-3"><CheckCircle2 size={19} className="mt-0.5 flex-shrink-0 text-brand-primary" /><span>{item}</span></li>
@@ -547,12 +490,12 @@ export default function MobileApplicationPageClient() {
       </section>
 
       {/* BÉNÉFICES */}
-      <section className="bg-gray-50 px-4 py-24 dark:bg-[#121212] sm:py-28">
+      <section className={`${atelier.benefits} bg-gray-50 px-4 py-24 dark:bg-[#121212] sm:py-28`}>
         <div className="container mx-auto max-w-6xl">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Un service au plus près des usages</span>
-            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Votre application devient un véritable levier d’expérience</h2>
-            <p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Bien conçue, elle rend un service plus accessible, plus simple et plus engageant au quotidien.</p>
+            <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Ce que votre application change au quotidien</span>
+            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Une action plus simple, une relation plus directe</h2>
+            <p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Quand le parcours répond à un besoin précis, les utilisateurs peuvent agir au bon moment, où qu’ils soient.</p>
           </div>
           <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {benefits.map((benefit) => {
@@ -570,12 +513,12 @@ export default function MobileApplicationPageClient() {
       </section>
 
       {/* MÉTHODE */}
-      <section className="px-4 py-24 sm:py-28">
+      <section className={`${atelier.method} px-4 py-24 sm:py-28`}>
         <div className="container mx-auto max-w-6xl">
           <div className="mx-auto max-w-3xl text-center">
             <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Notre méthode</span>
-            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Une gestion étape par étape</h2>
-            <p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Chaque phase produit des éléments concrets à valider avant d’engager la suivante.</p>
+            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">De votre idée à une application entre les mains de vos utilisateurs</h2>
+            <p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Le cadrage éclaire le besoin ; le prototype montre le parcours ; les tests préparent le lancement et les premiers retours guident la suite.</p>
           </div>
           <div className="relative mt-14 grid gap-8 md:grid-cols-5">
             <div className="absolute left-[10%] right-[10%] top-8 hidden h-px bg-gray-300 dark:bg-gray-700 md:block" />
@@ -591,7 +534,7 @@ export default function MobileApplicationPageClient() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-[#111113] px-4 py-24 text-white sm:py-28">
+      <section className={`${atelier.faq} bg-[#111113] px-4 py-24 text-white sm:py-28`}>
         <div className="container mx-auto grid max-w-6xl gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
           <div className="h-fit lg:sticky lg:top-28">
             <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-secondary">Questions fréquentes</span>
@@ -614,11 +557,11 @@ export default function MobileApplicationPageClient() {
       </section>
 
       {/* CTA FINAL */}
-      <section className="bg-brand-primary px-4 py-24 text-white sm:py-28">
+      <section className={`${atelier.final} bg-brand-primary px-4 py-24 text-white sm:py-28`}>
         <div className="container mx-auto max-w-4xl text-center">
-          <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-white/75">Votre idée mérite une exécution solide</span>
-          <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">Construisons une application que vos utilisateurs auront envie d’adopter</h2>
-          <p className="mx-auto mt-6 max-w-2xl font-kanit text-lg leading-relaxed text-white/85 sm:text-xl">Échangeons sur votre idée, vos utilisateurs et les fonctionnalités essentielles pour lancer un premier produit pertinent.</p>
+          <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-white/75">Votre idée mérite un parcours clair</span>
+          <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">Imaginons le premier geste de vos utilisateurs</h2>
+          <p className="mx-auto mt-6 max-w-2xl font-kanit text-lg leading-relaxed text-white/85 sm:text-xl">Racontez-nous ce que vos clients ou vos équipes essaient de faire aujourd’hui. Nous dessinerons avec vous le parcours mobile qui peut leur simplifier la vie.</p>
           <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
             <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-8 py-3.5 font-kanit font-bold text-brand-primary shadow-lg transition hover:bg-gray-100">Parler à un expert <MessageCircle size={19} /></a>
             <Link href="/contact" className="inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-white/35 px-8 py-3.5 font-kanit font-bold text-white transition hover:bg-white/10">Nous envoyer votre brief</Link>

@@ -5,14 +5,14 @@ const pageUrl =
   'https://alteractweb.com/solutions-digitales/site-vitrine-corporate';
 
 export const metadata: Metadata = {
-  title: "Création site internet entreprise Côte d’Ivoire | AlteractWeb",
+  title: "Création site vitrine entreprise à Abidjan | AlteractWeb",
   description:
-    "Création de sites internet professionnels en Côte d’Ivoire : site vitrine sur mesure, design, SEO, performance et administration simple avec AlteractWeb.",
+    "Création de sites vitrines pour entreprises à Abidjan et en Côte d’Ivoire : site vitrine sur mesure, design, SEO, performance et administration simple avec AlteractWeb.",
   alternates: {
     canonical: pageUrl,
   },
   openGraph: {
-    title: "Création de site internet pour entreprise en Côte d’Ivoire | AlteractWeb",
+    title: "Création de site vitrine pour entreprise à Abidjan | AlteractWeb",
     description:
       "Valorisez votre entreprise et générez des contacts avec un site vitrine professionnel, rapide et conçu sur mesure par AlteractWeb.",
     url: pageUrl,
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Création de site internet pour entreprise en Côte d’Ivoire | AlteractWeb",
+    title: "Création de site vitrine pour entreprise à Abidjan | AlteractWeb",
     description:
       "Site vitrine professionnel, responsive, performant et optimisé pour le référencement naturel.",
   },
@@ -32,7 +32,7 @@ const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   '@id': `${pageUrl}#service`,
-  name: "Création de site internet pour entreprise en Côte d’Ivoire",
+  name: "Création de site vitrine pour entreprise à Abidjan",
   alternateName: [
     'Création de site vitrine professionnel',
     'Création de site web pour entreprise',
@@ -42,10 +42,11 @@ const serviceSchema = {
   url: pageUrl,
   description:
     "AlteractWeb conçoit des sites internet professionnels et sites vitrines sur mesure pour les entreprises en Côte d’Ivoire, avec design responsive, performance et optimisation SEO.",
-  areaServed: {
-    '@type': 'Country',
-    name: "Côte d’Ivoire",
-  },
+  areaServed: [
+    { '@type': 'City', name: 'Abidjan' },
+    { '@type': 'City', name: 'Grand-Bassam' },
+    { '@type': 'Country', name: "Côte d’Ivoire" },
+  ],
   provider: {
     '@type': 'Organization',
     '@id': 'https://alteractweb.com/#organization',

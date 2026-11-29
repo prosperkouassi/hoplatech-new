@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import styles from "@/app/atelier.module.css";
+import styles from "./AtelierHeroBackground.module.css";
 
-export default function AtelierHeroBackground() {
+export default function AtelierHeroBackground({ src = "/images/atelier-vintage-banner.webp" }: { src?: string }) {
   const layer = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -45,6 +45,6 @@ export default function AtelierHeroBackground() {
   }, []);
 
   return <div className={styles.heroBackground} ref={layer} aria-hidden="true">
-    <Image src="/images/atelier-vintage-banner.webp" alt="" fill priority sizes="100vw" className={styles.heroBackgroundImage} />
+    <Image src={src} alt="" fill preload sizes="100vw" className={styles.heroBackgroundImage} />
   </div>;
 }

@@ -1,7 +1,12 @@
 'use client';
 
+import AtelierPageHero from '@/components/AtelierPageHero';
+
 import { useEffect, useRef } from 'react';
+import { atelierBoardSizes } from "@/components/AtelierWorkbench";
+import Image from 'next/image';
 import Link from 'next/link';
+import atelier from './UiUxAtelier.module.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
@@ -14,7 +19,6 @@ import {
   Component,
   Gauge,
   Grid3X3,
-  Image,
   Layers,
   Layout,
   MessageCircle,
@@ -39,58 +43,58 @@ const designSteps = [
   {
     number: '01',
     icon: Layers,
-    title: 'Analyse des besoins et cadrage',
+    title: 'Écouter les premiers besoins',
     description:
-      'Nous clarifions les objectifs, les utilisateurs, le marché, les contraintes et le périmètre afin d’aligner toutes les parties prenantes.',
+      'Un utilisateur arrive avec une question ou une tâche. Nous cherchons à comprendre son contexte, ses attentes et les obstacles qu’il rencontre avant de dessiner le premier écran.',
   },
   {
     number: '02',
     icon: Search,
-    title: 'Recherche UX et inspiration',
+    title: 'Observer les usages',
     description:
-      'L’analyse des usages, de la concurrence et des bonnes pratiques nourrit les décisions fonctionnelles et la direction créative.',
+      'Nous étudions les habitudes, les produits comparables et les retours disponibles pour distinguer ce qui aide réellement les utilisateurs.',
   },
   {
     number: '03',
     icon: Pencil,
-    title: 'Exploration et esquisses',
+    title: 'Dessiner les premières pistes',
     description:
-      'Plusieurs pistes sont explorées rapidement pour tester les idées, les priorités et les premières solutions d’interface.',
+      'Des croquis rapides permettent d’explorer plusieurs chemins et de discuter des priorités avant de figer une solution.',
   },
   {
     number: '04',
     icon: Layout,
-    title: 'Wireframes et structuration',
+    title: 'Organiser le parcours',
     description:
-      'Les contenus, les fonctionnalités et les parcours sont organisés avant d’engager le travail graphique détaillé.',
+      'Les wireframes donnent une place à chaque information et rendent visibles les étapes à franchir pour accomplir l’action attendue.',
   },
   {
     number: '05',
     icon: Palette,
-    title: 'Conception UI et design visuel',
+    title: 'Donner une forme à votre identité',
     description:
-      'Les maquettes traduisent votre identité en une interface cohérente, lisible et engageante sur chaque format d’écran.',
+      'Couleurs, typographies, images et composants composent des maquettes cohérentes sur mobile et ordinateur, fidèles à votre marque.',
   },
   {
     number: '06',
     icon: MessageCircle,
-    title: 'Validation collaborative',
+    title: 'Tester et décider ensemble',
     description:
-      'Les maquettes sont présentées, commentées et ajustées lors de points de validation organisés à chaque étape clé.',
+      'Nous parcourons les écrans avec vous, recueillons les commentaires et validons les décisions importantes avant la suite.',
   },
   {
     number: '07',
     icon: RefreshCw,
-    title: 'Optimisation et itérations',
+    title: 'Lever les hésitations',
     description:
-      'Les détails, les interactions et les points de friction sont affinés pour améliorer la qualité globale de l’expérience.',
+      'Un bouton trop discret ou une étape confuse peut interrompre le parcours. Nous affinons ces détails à partir des retours et des tests.',
   },
   {
     number: '08',
     icon: Code2,
-    title: 'Livraison et handoff développeur',
+    title: 'Transmettre un plan prêt à construire',
     description:
-      'Le fichier Figma, les composants, les assets et les spécifications sont préparés pour faciliter une intégration fidèle.',
+      'Les maquettes Figma, composants et indications d’interaction deviennent un repère clair pour l’équipe qui développera le produit.',
   },
 ];
 
@@ -309,77 +313,72 @@ export default function UiUxDesignPageClient() {
   }, []);
 
   return (
-    <main className="overflow-x-clip bg-white text-brand-dark dark:bg-brand-dark dark:text-white">
+    <main className={`${atelier.page} overflow-x-clip bg-white text-brand-dark dark:bg-brand-dark dark:text-white`}>
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[#0f0f10] px-4 py-24 text-white sm:py-28 lg:min-h-[calc(100svh-4rem)] lg:py-32">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_24%,rgba(247,64,57,0.24),transparent_35%),radial-gradient(circle_at_18%_82%,rgba(212,61,73,0.16),transparent_32%)]" />
-        <div className="absolute inset-0 opacity-[0.06] [background-image:linear-gradient(rgba(255,255,255,.8)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.8)_1px,transparent_1px)] [background-size:48px_48px]" />
-
-        <div className="container relative z-10 mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.02fr_.98fr] lg:gap-16">
-          <div>
-            <span className="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 font-kanit text-xs font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm">UI/UX Design · Figma</span>
-            <h1 className="mt-6 max-w-4xl font-urbanist text-4xl font-bold leading-[1.08] text-white sm:text-5xl lg:text-6xl">
-              Agence UI/UX Design en Côte d’Ivoire :{' '}
-              <span className="bg-gradient-to-r from-brand-primary to-brand-secondary bg-clip-text text-transparent">des interfaces pensées pour vos utilisateurs</span>
-            </h1>
-            <p className="mt-6 max-w-2xl font-kanit text-lg leading-relaxed text-white/80 sm:text-xl">AlteractWeb conçoit à Abidjan et en Côte d’Ivoire des interfaces UI/UX pour sites web et applications mobiles : wireframes, maquettes Figma, prototypes interactifs et design systems.</p>
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-primary px-7 py-3.5 font-kanit font-bold text-white shadow-lg transition hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black">Parlons de votre interface <ArrowRight size={18} /></a>
-              <a href="#processus-design" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 px-7 py-3.5 font-kanit font-bold text-white backdrop-blur-sm transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white">Découvrir notre processus <ChevronRight size={18} /></a>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 font-kanit text-sm text-white/75">
-              {['Recherche UX', 'Maquettes Figma', 'Prototype interactif', 'Design system'].map((item) => (
-                <span key={item} className="flex items-center gap-2"><CheckCircle2 size={16} className="text-brand-secondary" />{item}</span>
-              ))}
-            </div>
+      <AtelierPageHero
+        pathname="/solutions-digitales/ui-ux-design"
+        titleId="ui-ux-design-title"
+        eyebrow="Sur la table de l’atelier · UI/UX Design"
+        title={
+          <>
+            Agence UI/UX Design à Abidjan&nbsp;: <em>un parcours clair avant le premier clic</em>
+          </>
+        }
+        description={<p>Offrez à vos utilisateurs une expérience digitale intuitive et engageante grâce à des interfaces qui allient esthétique, ergonomie et performance.</p>}
+        actions={
+          <>
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+              Parlons de votre interface <ArrowRight size={18} aria-hidden="true" />
+            </a>
+            <a href="#processus-design">
+              Découvrir notre processus <ChevronRight size={18} aria-hidden="true" />
+            </a>
+          </>
+        }
+        note={
+          <div className="flex flex-wrap gap-x-6 gap-y-3 font-kanit text-sm text-white/75">
+            {['Recherche UX', 'Maquettes Figma', 'Prototype interactif', 'Design system'].map((item) => (
+              <span key={item} className="flex items-center gap-2"><CheckCircle2 size={16} aria-hidden="true" className="text-brand-secondary" />{item}</span>
+            ))}
           </div>
-
-          <div className="relative mx-auto w-full max-w-xl lg:mx-0">
-            <div className="absolute -inset-8 rounded-full bg-brand-primary/20 blur-3xl" />
-            <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#202024]/90 p-3 shadow-2xl backdrop-blur-md sm:p-4">
-              <div className="flex items-center justify-between border-b border-white/10 px-2 pb-3">
-                <div className="flex gap-2"><span className="h-2.5 w-2.5 rounded-full bg-brand-primary" /><span className="h-2.5 w-2.5 rounded-full bg-amber-400" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-400" /></div>
-                <p className="font-kanit text-[10px] uppercase tracking-wider text-white/40">Interface design</p>
-              </div>
-              <div className="grid min-h-[380px] grid-cols-[64px_1fr] gap-3 pt-3">
-                <div className="rounded-2xl bg-black/25 p-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-primary text-white"><MousePointer2 size={18} /></div>
-                  <div className="mt-4 space-y-3">{[Palette, Layout, Component, Image].map((Icon, index) => <div key={index} className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.06]"><Icon size={17} className="text-white/50" /></div>)}</div>
-                </div>
-                <div className="relative overflow-hidden rounded-2xl bg-[#f3f4f6] p-4 text-brand-dark">
-                  <div className="flex items-center justify-between"><div><p className="font-kanit text-[9px] uppercase tracking-wider text-brand-primary">Nouveau produit</p><p className="mt-1 font-urbanist text-lg font-bold">Une expérience claire</p></div><div className="h-9 w-9 rounded-full bg-brand-primary/15" /></div>
-                  <div className="mt-5 grid grid-cols-[1.1fr_.9fr] gap-3">
-                    <div className="rounded-xl bg-brand-primary p-4 text-white"><Sparkles size={22} /><p className="mt-12 font-urbanist text-xl font-bold">Design utile</p><p className="mt-2 font-kanit text-xs text-white/70">Pensé autour de vos utilisateurs.</p></div>
-                    <div className="grid gap-3"><div className="rounded-xl bg-white p-3 shadow-sm"><div className="h-12 rounded-lg bg-gray-100" /><div className="mt-3 h-2.5 w-4/5 rounded-full bg-gray-200" /><div className="mt-2 h-2.5 w-1/2 rounded-full bg-brand-primary/20" /></div><div className="rounded-xl bg-[#171719] p-3 text-white"><Component size={19} className="text-brand-secondary" /><p className="mt-3 font-urbanist text-xs font-bold">Composants cohérents</p></div></div>
-                  </div>
-                  <div className="mt-3 flex items-center gap-2 rounded-xl bg-white p-3 shadow-sm"><div className="h-8 w-8 rounded-lg bg-brand-primary" /><div className="flex-1"><div className="h-2.5 w-3/4 rounded-full bg-gray-200" /><div className="mt-2 h-2 w-1/2 rounded-full bg-gray-100" /></div></div>
-                  <div className="absolute bottom-8 right-8 flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-brand-primary text-white shadow-lg"><MousePointer2 size={18} /></div>
-                </div>
-              </div>
-            </div>
+        }
+        board={
+          <Image
+            src="/images/Atelier UI_UX_ du besoin_a_l_interface.webp"
+            alt="Atelier de conception UI/UX Design à Abidjan, de la compréhension des besoins utilisateurs au prototypage des interfaces web et mobiles."
+            width={1536}
+            height={1024}
+            sizes={atelierBoardSizes}
+            loading="eager"
+          />
+        }
+        caption={
+          <div className="grid gap-1">
+            <span>Fiche projet · UI / UX Design</span>
+            <span>Du premier croquis au prototype</span>
           </div>
-        </div>
-      </section>
+        }
+      />
 
       {/* INTRODUCTION */}
-      <section className="px-4 py-24 sm:py-28">
+      <section className={`${atelier.intro} px-4 py-24 sm:py-28`}>
         <div className="container mx-auto max-w-4xl text-center">
-          <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">De l’idée à l’interface</span>
-          <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Conception UI/UX et maquettes Figma pour vos produits digitaux</h2>
+          <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Avant la maquette, la première rencontre</span>
+          <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Votre interface commence par une personne et une intention</h2>
           <div className="mx-auto mt-6 max-w-3xl space-y-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">
-            <p>Un design efficace repose sur une vision claire, des parcours bien pensés et une planification rigoureuse avant la recherche esthétique.</p>
-            <p>AlteractWeb réunit UX Design et UI Design pour créer en Côte d’Ivoire des produits digitaux compréhensibles, attractifs et suffisamment structurés pour être développés sereinement.</p>
+            <p>Un visiteur découvre votre service. Comprend-il immédiatement où aller, quoi choisir et comment avancer ? Ces premières questions guident la conception bien avant le choix des couleurs.</p>
+            <p>Nous traçons le parcours, vérifions les informations utiles puis donnons une forme à votre identité. De la première esquisse au prototype Figma, chaque écran prépare la prochaine action de l’utilisateur.</p>
           </div>
         </div>
       </section>
 
       {/* PROCESSUS ANIMÉ */}
-      <section id="processus-design" ref={processRef} className="bg-gray-50 px-4 py-24 dark:bg-[#121212] sm:py-28 lg:py-32">
+      <section id="processus-design" ref={processRef} className={`${atelier.expertise} bg-gray-50 px-4 py-24 dark:bg-[#121212] sm:py-28 lg:py-32`}>
         <div className="container mx-auto grid max-w-6xl gap-14 lg:grid-cols-[320px_1fr] lg:gap-16">
           <div ref={processIntroRef} className="h-fit lg:self-start">
-            <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Une démarche structurée</span>
-            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">De l’idéation à la création de votre interface Figma</h2>
-            <p className="mt-6 font-kanit leading-relaxed text-gray-600 dark:text-gray-400">Huit étapes pour transformer une idée en expérience cohérente, validée et prête à passer entre les mains des développeurs.</p>
+            <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Le carnet de conception</span>
+            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Du besoin réel à l’interface prête à développer</h2>
+            <p className="mt-6 font-kanit leading-relaxed text-gray-600 dark:text-gray-400">Huit étapes racontent la fabrication du produit : observer, dessiner, tester et transmettre. Chacune répond à une question du parcours.</p>
             <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-primary px-6 py-3 font-kanit font-bold text-white transition hover:bg-red-600">Commençons <ArrowRight size={18} /></a>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:gap-x-8 lg:gap-y-16">
@@ -398,12 +397,12 @@ export default function UiUxDesignPageClient() {
       </section>
 
       {/* PROJETS */}
-      <section className="px-4 py-24 sm:py-28">
+      <section className={`${atelier.types} px-4 py-24 sm:py-28`}>
         <div className="container mx-auto max-w-6xl">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Web, mobile et produits digitaux</span>
-            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Des interfaces adaptées à chaque usage</h2>
-            <p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Le niveau de recherche, de prototypage et de documentation évolue selon la nature et la complexité de votre produit.</p>
+            <span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Un parcours, plusieurs formats</span>
+            <h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Quel chemin vos utilisateurs emprunteront-ils ?</h2>
+            <p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Un site vitrine, une boutique ou une application métier ne répondent pas aux mêmes attentes. Nous adaptons le travail de conception aux gestes que vos utilisateurs doivent accomplir.</p>
           </div>
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {projectTypes.map((type) => {
@@ -420,11 +419,11 @@ export default function UiUxDesignPageClient() {
       </section>
 
       {/* LIVRABLES */}
-      <section className="bg-[#111113] px-4 py-24 text-white sm:py-28">
+      <section className={`${atelier.features} bg-[#111113] px-4 py-24 text-white sm:py-28`}>
         <div className="container mx-auto max-w-6xl">
           <div className="grid items-end gap-8 lg:grid-cols-2">
-            <div><span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-secondary">Des livrables exploitables</span><h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Tout ce qu’il faut pour valider et développer votre produit</h2></div>
-            <p className="font-kanit text-lg leading-relaxed text-white/65">Le fichier Figma est organisé pour faciliter les retours, préserver la cohérence et transmettre des décisions compréhensibles à l’équipe technique.</p>
+            <div><span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-secondary">Des planches prêtes à partager</span><h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Du croquis au prototype, chaque décision prend forme</h2></div>
+            <p className="font-kanit text-lg leading-relaxed text-white/65">Wireframes, maquettes, composants et prototype permettent de voir, discuter et valider le produit avant son développement.</p>
           </div>
           <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {deliverables.map((item) => {
@@ -438,9 +437,9 @@ export default function UiUxDesignPageClient() {
       </section>
 
       {/* BÉNÉFICES */}
-      <section className="px-4 py-24 sm:py-28">
+      <section className={`${atelier.benefits} px-4 py-24 sm:py-28`}>
         <div className="container mx-auto max-w-6xl">
-          <div className="mx-auto max-w-3xl text-center"><span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Un design qui produit des résultats</span><h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">L’esthétique au service de l’expérience</h2><p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Chaque choix visuel doit soutenir la compréhension, la confiance et l’action attendue de l’utilisateur.</p></div>
+          <div className="mx-auto max-w-3xl text-center"><span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Ce que change un parcours bien dessiné</span><h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Comprendre, choisir et agir plus facilement</h2><p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">La clarté d’un écran et la cohérence des gestes renforcent la confiance tout au long de l’expérience.</p></div>
           <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {benefits.map((benefit) => {
               const Icon = benefit.icon;
@@ -453,9 +452,9 @@ export default function UiUxDesignPageClient() {
       </section>
 
       {/* COLLABORATION */}
-      <section className="bg-gray-50 px-4 py-24 dark:bg-[#121212] sm:py-28">
+      <section className={`${atelier.method} bg-gray-50 px-4 py-24 dark:bg-[#121212] sm:py-28`}>
         <div className="container mx-auto max-w-5xl">
-          <div className="mx-auto max-w-3xl text-center"><span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Une collaboration transparente</span><h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Des validations claires du premier écran à la livraison</h2><p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Vous restez impliqué dans les décisions importantes sans avoir à gérer la complexité du processus de conception.</p></div>
+          <div className="mx-auto max-w-3xl text-center"><span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">Les validations du carnet de conception</span><h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Vos retours accompagnent chaque étape</h2><p className="mt-5 font-kanit text-lg leading-relaxed text-gray-700 dark:text-gray-300">Nous vous montrons les pistes, vous expliquons les choix et intégrons vos retours avant la livraison des maquettes.</p></div>
           <div className="relative mt-14 grid gap-8 md:grid-cols-4">
             <div className="absolute left-[12%] right-[12%] top-8 hidden h-px bg-gray-300 dark:bg-gray-700 md:block" />
             {collaborationSteps.map((step, index) => (
@@ -466,7 +465,7 @@ export default function UiUxDesignPageClient() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-[#111113] px-4 py-24 text-white sm:py-28">
+      <section className={`${atelier.faq} bg-[#111113] px-4 py-24 text-white sm:py-28`}>
         <div className="container mx-auto grid max-w-6xl gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
           <div className="h-fit lg:sticky lg:top-28"><span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-brand-secondary">Questions fréquentes</span><h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl">Ce qu’il faut savoir avant de lancer votre design</h2><p className="mt-6 font-kanit text-lg leading-relaxed text-white/65">Figma, livrables, révisions, délais ou développement : clarifions le cadre de votre projet UI/UX.</p><a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-primary px-6 py-3 font-kanit font-bold text-white transition hover:bg-red-600">Poser une autre question <MessageCircle size={18} /></a></div>
           <div className="divide-y divide-white/10 border-y border-white/10">
@@ -481,8 +480,8 @@ export default function UiUxDesignPageClient() {
       </section>
 
       {/* CTA FINAL */}
-      <section className="bg-brand-primary px-4 py-24 text-white sm:py-28">
-        <div className="container mx-auto max-w-4xl text-center"><span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-white/75">Votre idée mérite une expérience remarquable</span><h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">Concevons une interface que vos utilisateurs comprendront et apprécieront</h2><p className="mx-auto mt-6 max-w-2xl font-kanit text-lg leading-relaxed text-white/85 sm:text-xl">Échangeons sur votre produit, vos utilisateurs et les parcours essentiels à transformer en maquettes concrètes.</p><div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row"><a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-8 py-3.5 font-kanit font-bold text-brand-primary shadow-lg transition hover:bg-gray-100">Parler à un designer <MessageCircle size={19} /></a><Link href="/contact" className="inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-white/35 px-8 py-3.5 font-kanit font-bold text-white transition hover:bg-white/10">Nous envoyer votre brief</Link></div></div>
+      <section className={`${atelier.final} bg-brand-primary px-4 py-24 text-white sm:py-28`}>
+        <div className="container mx-auto max-w-4xl text-center"><span className="font-kanit text-xs font-bold uppercase tracking-[0.18em] text-white/75">Votre idée mérite un parcours que l’on comprend</span><h2 className="mt-4 font-urbanist text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">Imaginons le premier geste de vos utilisateurs</h2><p className="mx-auto mt-6 max-w-2xl font-kanit text-lg leading-relaxed text-white/85 sm:text-xl">Racontez-nous ce que vos clients ou vos équipes essaient de faire. Nous dessinerons ensemble un parcours clair, du premier croquis au prototype.</p><div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row"><a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-8 py-3.5 font-kanit font-bold text-brand-primary shadow-lg transition hover:bg-gray-100">Parler à un designer <MessageCircle size={19} /></a><Link href="/contact" className="inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-white/35 px-8 py-3.5 font-kanit font-bold text-white transition hover:bg-white/10">Nous envoyer votre brief</Link></div></div>
       </section>
     </main>
   );

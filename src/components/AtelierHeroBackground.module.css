@@ -1,0 +1,37 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #1a1a1a;
+  color: white;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(12, 10, 9, .70) 0%, rgba(12, 10, 9, .54) 37%, rgba(12, 10, 9, .16) 70%, rgba(12, 10, 9, .10) 100%), linear-gradient(0deg, rgba(12, 10, 9, .30), transparent 25%);
+}
+
+.heroBackground {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.heroBackgroundImage {
+  object-fit: contain;
+  object-position: center center;
+}
+
+@media (max-width: 899px), (prefers-reduced-motion: reduce) {
+  .heroBackground { inset: 0; transform: none !important; }
+}
+
+@media (max-width: 700px) {
+  .heroBackgroundImage { object-position: center top; }
+  .hero::after { background: linear-gradient(180deg, rgba(12, 10, 9, .62), rgba(12, 10, 9, .84)); }
+}

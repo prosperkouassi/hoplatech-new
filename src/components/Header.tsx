@@ -1,12 +1,17 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { MouseEvent } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { hasAtelierHero } from '@/lib/atelier-routes';
 import {
   Sun, Moon, Menu, X, ChevronDown, Hotel, Utensils, MapPin,
   Monitor, ShoppingCart, Smartphone, Palette, ShieldCheck, Settings2,
   ArrowUpRight,
 } from 'lucide-react';
+import styles from './Header.module.css';
+
 
 const hospitalityServices = [
   { title: 'Sites pour hôtels', description: 'Valorisez vos chambres, vos services et la réservation en ligne.', href: '/solutions-digitales/site-web-hotel', icon: Hotel },
@@ -41,19 +46,58 @@ const maintenanceServices = [
 type DesktopMenu = 'maintenance' | 'digital' | null;
 
 export default function Header() {
+  const pathname = usePathname();
+  const hasHeroOverlay = hasAtelierHero(pathname);
+  const [menuPathname, setMenuPathname] = useState(pathname);
+  const pageTop = useRef<HTMLDivElement>(null);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [isDark, setIsDark] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openDesktopMenu, setOpenDesktopMenu] = useState<DesktopMenu>(null);
   const [isMobileMaintenanceOpen, setIsMobileMaintenanceOpen] = useState(false);
   const [isMobileDigitalOpen, setIsMobileDigitalOpen] = useState(false);
 
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+    setIsMobileMaintenanceOpen(false);
+    setIsMobileDigitalOpen(false);
+  };
+
+  if (menuPathname !== pathname) {
+    setMenuPathname(pathname);
+    setOpenDesktopMenu(null);
+    closeMobileMenu();
+  }
+
+  useEffect(() => {
+    const target = pageTop.current;
+    if (!target) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsScrolled(entry.intersectionRatio < 1);
+    }, { threshold: 1 });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     const shouldUseDarkTheme = savedTheme === 'dark' || (!savedTheme && prefersDark);
+    // The server cannot read the browser's saved theme.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsDark(shouldUseDarkTheme);
     document.documentElement.classList.toggle('dark', shouldUseDarkTheme);
   }, []);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const desktop = window.matchMedia('(min-width: 80rem)');
+    const onBreakpointChange = (event: MediaQueryListEvent) => {
+      if (event.matches) closeMobileMenu();
+    };
+    desktop.addEventListener('change', onBreakpointChange);
+    return () => desktop.removeEventListener('change', onBreakpointChange);
+  }, [isMobileMenuOpen]);
 
   const toggleTheme = () => {
     const nextThemeIsDark = !isDark;
@@ -62,43 +106,52 @@ export default function Header() {
     localStorage.setItem('theme', nextThemeIsDark ? 'dark' : 'light');
   };
 
-  const closeMobileMenu = () => {
-    setIsMobileMenuOpen(false);
-    setIsMobileMaintenanceOpen(false);
-    setIsMobileDigitalOpen(false);
-  };
-
-  const toggleDesktopMenu = (menu: Exclude<DesktopMenu, null>) => {
-    setOpenDesktopMenu((currentMenu) => (currentMenu === menu ? null : menu));
+  const activateDesktopMenu = (event: MouseEvent<HTMLButtonElement>, menu: Exclude<DesktopMenu, null>) => {
+    const pointer = event.nativeEvent;
+    const openedByHover = pointer instanceof PointerEvent && pointer.pointerType === 'mouse';
+    setOpenDesktopMenu((currentMenu) => (currentMenu === menu && !openedByHover ? null : menu));
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/90 backdrop-blur-md dark:border-gray-800 dark:bg-brand-dark/90">
+    <>
+    <div ref={pageTop} className={styles.pageTop} aria-hidden="true" />
+    <header
+      data-hero-overlay={hasHeroOverlay}
+      data-scrolled={isScrolled}
+      data-mobile-menu-open={isMobileMenuOpen}
+      className={`${styles.header} sticky top-0 z-50 border-b border-gray-200 bg-white/90 backdrop-blur-md dark:border-gray-800 dark:bg-brand-dark/90`}
+    >
       <div className="container relative mx-auto flex h-16 items-center justify-between px-4">
-        <Link href="/" className="z-50 flex items-center gap-3" aria-label="Retour à l'accueil">
+        <Link href="/" onClick={closeMobileMenu} className="z-50 flex items-center gap-3" aria-label="Retour à l'accueil">
           <div className="h-10 w-10 flex-shrink-0">
             <img src="/images/logo-hg-animated.svg" alt="Logo HG" className="h-full w-full object-contain" />
           </div>
           <div className="flex h-8 items-center">
-            <img src="/images/hopla-groupe.png" alt="Hopla Groupe" className="h-full w-auto object-contain dark:brightness-90" />
+            <img src="/images/hopla-groupe.png" alt="Hopla Groupe" className={`${styles.wordmark} h-full w-auto object-contain dark:brightness-90`} />
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-5 xl:flex" aria-label="Navigation principale">
+        <nav className={`${styles.desktopNav} hidden items-center gap-5 xl:flex`} aria-label="Navigation principale">
           <Link href="/" className="text-sm font-medium text-gray-700 transition-colors hover:text-brand-primary dark:text-gray-300">Accueil</Link>
 
           <div
             className="relative"
-            onMouseEnter={() => setOpenDesktopMenu('maintenance')}
-            onMouseLeave={() => setOpenDesktopMenu(null)}
+            onPointerEnter={(event) => {
+              if (event.pointerType === 'mouse') setOpenDesktopMenu('maintenance');
+            }}
+            onPointerLeave={(event) => {
+              if (event.pointerType === 'mouse') setOpenDesktopMenu(null);
+            }}
             onBlur={(event) => {
               if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpenDesktopMenu(null);
             }}
           >
             <button
               type="button"
-              onClick={() => toggleDesktopMenu('maintenance')}
-              onFocus={() => setOpenDesktopMenu('maintenance')}
+              onClick={(event) => activateDesktopMenu(event, 'maintenance')}
+              onFocus={(event) => {
+                if (event.currentTarget.matches(':focus-visible')) setOpenDesktopMenu('maintenance');
+              }}
               aria-haspopup="true"
               aria-expanded={openDesktopMenu === 'maintenance'}
               aria-controls="desktop-maintenance-menu"
@@ -127,7 +180,7 @@ export default function Header() {
                         <h4 className="mt-4 font-urbanist text-base font-bold text-brand-dark transition-colors group-hover/item:text-brand-primary dark:text-white">{service.title}</h4>
                         <p className="mt-2 flex-1 font-kanit text-xs leading-relaxed text-gray-500 dark:text-gray-400">{service.description}</p>
                         <span className="mt-4 font-kanit text-xs font-semibold text-brand-primary">{service.detail}</span>
-                        <span className="mt-3 inline-flex items-center gap-1 font-kanit text-xs font-bold text-brand-dark dark:text-white">Découvrir l'offre <ArrowUpRight size={15} /></span>
+                        <span className="mt-3 inline-flex items-center gap-1 font-kanit text-xs font-bold text-brand-dark dark:text-white">Découvrir l&apos;offre <ArrowUpRight size={15} /></span>
                       </Link>
                     );
                   })}
@@ -138,16 +191,22 @@ export default function Header() {
 
           <div
             className="relative"
-            onMouseEnter={() => setOpenDesktopMenu('digital')}
-            onMouseLeave={() => setOpenDesktopMenu(null)}
+            onPointerEnter={(event) => {
+              if (event.pointerType === 'mouse') setOpenDesktopMenu('digital');
+            }}
+            onPointerLeave={(event) => {
+              if (event.pointerType === 'mouse') setOpenDesktopMenu(null);
+            }}
             onBlur={(event) => {
               if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpenDesktopMenu(null);
             }}
           >
             <button
               type="button"
-              onClick={() => toggleDesktopMenu('digital')}
-              onFocus={() => setOpenDesktopMenu('digital')}
+              onClick={(event) => activateDesktopMenu(event, 'digital')}
+              onFocus={(event) => {
+                if (event.currentTarget.matches(':focus-visible')) setOpenDesktopMenu('digital');
+              }}
               aria-haspopup="true"
               aria-expanded={openDesktopMenu === 'digital'}
               className="flex items-center gap-1 py-4 text-sm font-medium text-gray-700 transition-colors hover:text-brand-primary dark:text-gray-300"
@@ -202,13 +261,13 @@ export default function Header() {
         </nav>
 
         <div className="z-50 hidden items-center gap-3 xl:flex">
-          <button type="button" onClick={toggleTheme} aria-label={isDark ? 'Activer le thème clair' : 'Activer le thème sombre'} className="rounded-full p-2 transition-colors hover:bg-gray-100 dark:hover:bg-gray-800">
+          <button type="button" onClick={toggleTheme} aria-label={isDark ? 'Activer le thème clair' : 'Activer le thème sombre'} className={`${styles.themeToggle} rounded-full p-2 transition-colors hover:bg-gray-100 dark:hover:bg-gray-800`}>
             {isDark ? <Sun size={20} className="text-yellow-400" /> : <Moon size={20} className="text-gray-600" />}
           </button>
           <Link href="/contact" className="rounded-lg bg-brand-primary px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-red-600">Demander une démo</Link>
         </div>
 
-        <button type="button" onClick={() => setIsMobileMenuOpen((currentState) => !currentState)} aria-label={isMobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={isMobileMenuOpen} className="z-50 p-2 text-brand-dark dark:text-white xl:hidden">
+        <button type="button" onClick={isMobileMenuOpen ? closeMobileMenu : () => setIsMobileMenuOpen(true)} aria-label={isMobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={isMobileMenuOpen} className={`${styles.mobileToggle} z-50 p-2 text-brand-dark dark:text-white xl:hidden`}>
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
@@ -277,5 +336,6 @@ export default function Header() {
         </div>
       )}
     </header>
+    </>
   );
 }

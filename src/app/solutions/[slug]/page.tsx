@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { solutions } from '@/data/solutions';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import Breadcrumbs from '@/components/Breadcrumbs';
 
 const getSolutionBySlug = (slug: string) => solutions.find((sol) => sol.slug === slug);
 
@@ -27,7 +28,10 @@ export default async function SolutionDetailPage({ params }: { params: Promise<{
   const features = rawFeatures.split('</p>').filter(Boolean).map((p: string) => p.replace(/<\/?p>/g, '').trim()).filter((f: string) => f.length > 0);
 
   return (
-    <main className="flex flex-col py-16 md:py-24 bg-white dark:bg-brand-dark">
+    <main className="relative flex flex-col py-16 md:py-24 bg-white dark:bg-brand-dark">
+      <div className="absolute inset-x-0 top-5">
+        <Breadcrumbs pathname={`/solutions/${slug}`} />
+      </div>
       <div className="container mx-auto px-4 max-w-5xl">
         
         {/* Navigation Retour */}

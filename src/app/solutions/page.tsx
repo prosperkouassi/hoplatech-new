@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { solutions } from '@/data/solutions';
 import type { Metadata } from 'next';
+import Breadcrumbs from '@/components/Breadcrumbs';
 
 export const metadata: Metadata = {
   title: "Solutions SaaS en Côte d'Ivoire | Alteractweb",
@@ -93,6 +94,9 @@ export default function HomePage() {
       />
 
       <section className="relative isolate overflow-hidden bg-white">
+        <div className="absolute inset-x-0 top-5 z-10">
+          <Breadcrumbs pathname="/solutions" tone="light" />
+        </div>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-20"

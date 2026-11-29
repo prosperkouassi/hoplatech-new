@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import AtelierHeroBackground from "@/components/AtelierHeroBackground";
+import heroStyles from "@/components/AtelierHeroBackground.module.css";
 import AtelierMobileCarousel from "@/components/AtelierMobileCarousel";
 import AtelierFinalCTA from "@/components/AtelierFinalCTA";
 import AtelierNeedBoards from "@/components/AtelierNeedBoards";
@@ -311,7 +312,7 @@ export default function HomePage() {
           __html: JSON.stringify(homeSchema).replace(/</g, "\\u003c"),
         }}
       />
-      <section className={styles.hero} aria-labelledby="atelier-title">
+      <section className={`${heroStyles.hero} ${styles.hero}`} aria-labelledby="atelier-title">
         <AtelierHeroBackground />
         <div className={styles.wrap}>
           <div className={styles.heroTop}>

@@ -1,5 +1,6 @@
 // src/app/politique-confidentialite/page.tsx
 import type { Metadata } from 'next';
+import Breadcrumbs from '@/components/Breadcrumbs';
 
 export const metadata: Metadata = {
   title: "Politique de Confidentialité - AlteractWeb",
@@ -8,7 +9,10 @@ export const metadata: Metadata = {
 
 export default function PolitiqueConfidentialitePage() {
   return (
-    <section className="py-20 px-4">
+    <section className="relative py-20 px-4">
+      <div className="absolute inset-x-0 top-5">
+        <Breadcrumbs pathname="/politique-confidentialite" />
+      </div>
       <div className="container mx-auto max-w-4xl">
         <h1 className="text-4xl md:text-5xl font-bold font-urbanist mb-8 text-center text-brand-dark dark:text-white">
           Politique de <span className="text-brand-primary">Confidentialité</span>
@@ -27,7 +31,7 @@ export default function PolitiqueConfidentialitePage() {
           <p>Nous mettons en œuvre des mesures techniques appropriées pour protéger vos données contre tout accès non autorisé.</p>
           
           <h2 className="text-2xl font-bold font-urbanist mt-8 mb-4 text-brand-dark dark:text-white">4. Vos droits</h2>
-          <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données. Pour exercer ces droits, contactez-nous via le formulaire.</p>
+          <p>Conformément au RGPD, vous disposez d&apos;un droit d&apos;accès, de rectification et de suppression de vos données. Pour exercer ces droits, contactez-nous via le formulaire.</p>
           
           <div className="mt-12 p-6 bg-gray-50 dark:bg-[#1a1a1a] rounded-xl border border-gray-200 dark:border-gray-800 text-center">
             <p className="mb-4">Une question sur cette politique ?</p>

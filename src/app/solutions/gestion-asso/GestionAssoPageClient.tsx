@@ -2,6 +2,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -12,10 +13,17 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function GestionAssoPageClient() {
+function showModuleFeature(trigger: ScrollTrigger, target: HTMLElement) {
+  // The bullet is in the first panel, visible just before the horizontal pin.
+  window.scrollTo({ top: Math.max(0, trigger.start - 56), behavior: 'instant' });
+  target.focus({ preventScroll: true });
+}
+
+export default function GestionAssoPageClient({ breadcrumbs }: { breadcrumbs: React.ReactNode }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const panelsRef = useRef<Array<HTMLDivElement | null>>([]);
+  const featureScrollRef = useRef<ScrollTrigger | null>(null);
 
   useEffect(() => {
     if (typeof window === 'undefined') {
@@ -34,7 +42,7 @@ export default function GestionAssoPageClient() {
     const scrollDistance = scrollContainer.offsetWidth;
 
     const ctx = gsap.context(() => {
-      gsap.to(panels, {
+      const animation = gsap.to(panels, {
         xPercent: -100 * (panels.length - 1),
         ease: 'none',
         scrollTrigger: {
@@ -46,9 +54,23 @@ export default function GestionAssoPageClient() {
           snap: 1 / (panels.length - 1),
         },
       });
+      featureScrollRef.current = animation.scrollTrigger ?? null;
     }, scrollContainer);
 
+    const showModuleFromHash = () => {
+      const trigger = featureScrollRef.current;
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (trigger && target && panels[0].contains(target)) {
+        showModuleFeature(trigger, target);
+      }
+    };
+    const frame = window.requestAnimationFrame(showModuleFromHash);
+    window.addEventListener('hashchange', showModuleFromHash);
+
     return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('hashchange', showModuleFromHash);
+      featureScrollRef.current = null;
       ctx.revert();
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     };
@@ -59,6 +81,7 @@ export default function GestionAssoPageClient() {
       
       {/* --- HERO SECTION --- */}
       <section className="relative isolate flex min-h-[90vh] items-center overflow-hidden px-4 pb-20 pt-28 md:pb-24 md:pt-32">
+        <div className="absolute inset-x-0 top-5 z-10">{breadcrumbs}</div>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-30"
@@ -117,7 +140,19 @@ export default function GestionAssoPageClient() {
             <div aria-hidden="true" className="absolute inset-x-[8%] bottom-[2%] top-[15%] rounded-[40px] bg-gradient-to-r from-brand-primary/20 via-brand-secondary/15 to-amber-500/20 blur-[65px] transition-all duration-700 group-hover:scale-105 group-hover:opacity-80" />
             <div className="absolute -left-5 top-10 z-20 hidden rounded-xl border border-white/70 bg-white/85 p-3 shadow-xl backdrop-blur-xl sm:block dark:border-gray-700 dark:bg-brand-dark/85"><div className="flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-50 text-brand-primary dark:bg-red-900/20"><Users size={17} /></span><div><p className="font-kanit text-[10px] text-gray-500">Adhérents actifs</p><p className="font-urbanist text-sm font-bold text-brand-primary">---</p></div></div></div>
             <div className="absolute -right-3 bottom-10 z-20 hidden rounded-xl border border-white/70 bg-white/85 p-3 shadow-xl backdrop-blur-xl sm:block dark:border-gray-700 dark:bg-brand-dark/85"><div className="flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-green-50 text-green-600"><CheckCircle2 size={17} /></span><div><p className="font-kanit text-[10px] text-gray-500">Cotisations</p><p className="font-urbanist text-sm font-bold">---</p></div></div></div>
-            <div className="relative w-full max-w-[680px] transition-transform duration-700 ease-out group-hover:-translate-y-2"><div className="overflow-hidden rounded-[24px] border border-white/90 bg-white/70 p-2 shadow-[0_30px_90px_rgba(18,18,18,0.18)] backdrop-blur-xl sm:p-3"><img src="/dashboard-gestion-asso.png" alt="Bannière gestion associative" className="relative w-full rounded-[17px] border border-gray-100 object-cover" /></div></div>
+            <div className="relative w-full max-w-[680px] transition-transform duration-700 ease-out group-hover:-translate-y-2">
+              <div className="overflow-hidden rounded-[24px] border border-white/90 bg-white/70 p-2 shadow-[0_30px_90px_rgba(18,18,18,0.18)] backdrop-blur-xl sm:p-3">
+                <Image
+                  src="/dashboard-gestion-asso.png"
+                  alt="Bannière gestion associative"
+                  width={1536}
+                  height={1024}
+                  sizes="(max-width: 639px) calc(100vw - 50px), (max-width: 711px) calc(100vw - 58px), (max-width: 1023px) 654px, (max-width: 1311px) calc(55vw - 79px), 643px"
+                  loading="eager"
+                  className="relative h-auto w-full rounded-[17px] border border-gray-100 object-cover"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -140,10 +175,17 @@ export default function GestionAssoPageClient() {
                  Notre solution rassemble les informations essentielles dans un seul espace afin de réduire les tâches administratives, mieux suivre vos membres et piloter plus facilement votre association.
                 </p>
                 <ul className="grid gap-3 font-kanit text-gray-700 dark:text-gray-300 sm:grid-cols-2">
-                  {['Centralisez les fiches de vos adhérents', 'Suivez les adhésions et les renouvellements', 'Gérez les cotisations et les paiements', 'Organisez vos événements', 'Communiquez facilement avec vos membres', 'Suivez vos recettes et vos dépenses'].map((item, i) => (
-                    <li key={i} className="flex items-start gap-3 rounded-xl border border-transparent p-2 transition-colors duration-300 hover:border-brand-primary/10 hover:bg-white dark:hover:bg-[#1a1a1a]">
+                  {[
+                    { label: 'Centralisez les fiches de vos adhérents', id: 'gestion-adherents' },
+                    { label: 'Suivez les adhésions et les renouvellements' },
+                    { label: 'Gérez les cotisations et les paiements', id: 'cotisations-paiements' },
+                    { label: 'Organisez vos événements', id: 'evenements' },
+                    { label: 'Communiquez facilement avec vos membres' },
+                    { label: 'Suivez vos recettes et vos dépenses' },
+                  ].map(({ label, id }) => (
+                    <li key={label} id={id} tabIndex={id ? -1 : undefined} className="flex scroll-mt-24 items-start gap-3 rounded-xl border border-transparent p-2 transition-colors duration-300 hover:border-brand-primary/10 hover:bg-white dark:hover:bg-[#1a1a1a]">
                       <div className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-brand-primary/10"><CheckCircle2 size={14} className="text-brand-primary" /></div>
-                      <span className="text-sm leading-6">{item}</span>
+                      <span className="text-sm leading-6">{label}</span>
                     </li>
                   ))}
                 </ul>
@@ -233,9 +275,9 @@ export default function GestionAssoPageClient() {
           <h2 className="mx-auto mb-12 max-w-3xl text-center font-urbanist text-3xl font-bold leading-tight tracking-tight md:text-4xl lg:text-5xl">Découvrez les outils disponibles</h2>
           <div className="grid gap-5 md:grid-cols-3">
             {[
-              { title: 'Gestion des adhérents', desc: 'Centralisez les fiches, coordonnées, statuts et historiques de vos adhérents.', link: '/modules/gestion-adherents' },
-              { title: 'Cotisations et paiements', desc: 'Gérez les cotisations, les paiements, les renouvellements et les éventuels retards.', link: '/modules/cotisations-paiements' },
-              { title: 'Événements associatifs', desc: 'Créez vos événements, recueillez les inscriptions et suivez les participants.', link: '/modules/evenements' }
+              { title: 'Gestion des adhérents', desc: 'Centralisez les fiches, coordonnées, statuts et historiques de vos adhérents.', link: '#gestion-adherents' },
+              { title: 'Cotisations et paiements', desc: 'Gérez les cotisations, les paiements, les renouvellements et les éventuels retards.', link: '#cotisations-paiements' },
+              { title: 'Événements associatifs', desc: 'Créez vos événements, recueillez les inscriptions et suivez les participants.', link: '#evenements' }
             ].map((prod, i) => (
               <article key={i} className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-gray-200 bg-white p-8 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-brand-primary/30 hover:shadow-[0_22px_60px_rgba(18,18,18,0.10)] dark:border-gray-800 dark:bg-brand-dark">
                 <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-brand-primary/0 blur-3xl transition-colors duration-500 group-hover:bg-brand-primary/15" />
@@ -243,7 +285,18 @@ export default function GestionAssoPageClient() {
                   <h3 className="relative font-urbanist text-xl font-bold">{prod.title}</h3>
                   <p className="relative font-kanit font-light leading-7 text-gray-700 dark:text-gray-300">{prod.desc}</p>
                 </div>
-                <Link href={prod.link} className="relative inline-flex items-center gap-2 font-kanit font-bold text-brand-primary transition-all">
+                <Link
+                  href={prod.link}
+                  onNavigate={(event) => {
+                    const featureScroll = featureScrollRef.current;
+                    const target = document.getElementById(prod.link.slice(1));
+                    if (!featureScroll || !target) return;
+                    event.preventDefault();
+                    window.history.pushState(null, '', prod.link);
+                    showModuleFeature(featureScroll, target);
+                  }}
+                  className="relative inline-flex items-center gap-2 font-kanit font-bold text-brand-primary transition-all"
+                >
                   Découvrir le module <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-2" />
                 </Link>
               </article>

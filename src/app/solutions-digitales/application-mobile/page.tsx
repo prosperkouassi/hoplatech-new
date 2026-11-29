@@ -5,15 +5,15 @@ const pageUrl =
   'https://alteractweb.com/solutions-digitales/application-mobile';
 
 export const metadata: Metadata = {
-  title: "Développement application mobile Côte d’Ivoire | AlteractWeb",
+  title: "Création application mobile à Abidjan | AlteractWeb",
   description:
-    "Développement d’applications mobiles sur mesure en Côte d’Ivoire : iOS, Android, UX/UI, API, MVP, tests, publication stores et maintenance.",
+    "Création d’applications mobiles à Abidjan et en Côte d’Ivoire : parcours UX, iOS et Android, MVP, développement sur mesure et accompagnement au lancement.",
   alternates: {
     canonical: pageUrl,
   },
   openGraph: {
     title:
-      "Développement d’application mobile en Côte d’Ivoire | AlteractWeb",
+      "Création d’application mobile à Abidjan | AlteractWeb",
     description:
       "Transformez votre idée en application mobile iOS et Android fiable, intuitive et évolutive avec AlteractWeb.",
     url: pageUrl,
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title:
-      "Développement d’application mobile en Côte d’Ivoire | AlteractWeb",
+      "Création d’application mobile à Abidjan | AlteractWeb",
     description:
       "Applications mobiles sur mesure : MVP, UX/UI, iOS, Android, API, tests et accompagnement au lancement.",
   },
@@ -34,7 +34,7 @@ const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   '@id': `${pageUrl}#service`,
-  name: "Développement d’application mobile en Côte d’Ivoire",
+  name: "Création d’application mobile à Abidjan",
   alternateName: [
     'Création d’application mobile',
     'Développement application iOS et Android',
@@ -43,11 +43,12 @@ const serviceSchema = {
   serviceType: 'Conception et développement d’applications mobiles',
   url: pageUrl,
   description:
-    "AlteractWeb conçoit et développe des applications mobiles sur mesure en Côte d’Ivoire pour iOS et Android, avec cadrage MVP, UX/UI, API, tests, publication et maintenance.",
-  areaServed: {
-    '@type': 'Country',
-    name: "Côte d’Ivoire",
-  },
+    "AlteractWeb conçoit et développe des applications mobiles sur mesure à Abidjan, Grand-Bassam et en Côte d’Ivoire pour iOS et Android, avec cadrage MVP, UX/UI, API, tests, publication et maintenance.",
+  areaServed: [
+    { '@type': 'City', name: 'Abidjan' },
+    { '@type': 'City', name: 'Grand-Bassam' },
+    { '@type': 'Country', name: "Côte d’Ivoire" },
+  ],
   provider: {
     '@type': 'Organization',
     '@id': 'https://alteractweb.com/#organization',

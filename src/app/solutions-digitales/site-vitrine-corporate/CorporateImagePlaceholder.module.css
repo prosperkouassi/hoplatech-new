@@ -1,0 +1,14 @@
+.hero, .journey {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border: 1px solid #d9dadd;
+  background: #fff;
+  box-shadow: 0 14px 14px rgb(0 0 0 / 10%);
+}
+.journey {
+  aspect-ratio: 1448 / 1086;
+  box-shadow: 0 14px 10px rgb(0 0 0 / 12%);
+}
+
+.showcase { height: clamp(280px, 32vw, 420px); background:#fff; border-bottom:1px solid #e5e7eb; }
