@@ -302,3 +302,27 @@ describe("HTTP with MySQL unavailable", () => {
     assert.equal(current.smtp.messages.length, 0);
   });
 });
+
+for (const noBackslashEscapes of [false, true]) {
+  const sqlMode = noBackslashEscapes ? "on" : "off";
+  describe(`HTTP with NO_BACKSLASH_ESCAPES ${sqlMode}`, () => {
+    const fixture = setupSuite({ noBackslashEscapes });
+
+    test("contact and leads preserve ordinary apostrophes and backslashes", testOptions, async () => {
+      const current = fixture();
+      const contact = {
+        ...lead,
+        nom: "D'Angelo",
+        message: "Le dossier se trouve dans Documents\\Atelier.",
+      };
+      await request(current, contactPath, 201, { body: contact });
+
+      const loggedIn = await request(current, authPath, 200, { body: { password: current.password } });
+      const cookie = loggedIn.headers.get("set-cookie").split(";")[0];
+      const response = await request(current, leadsPath, 200, { headers: { cookie } });
+      assert.equal(response.result.leads.length, 1);
+      assert.equal(response.result.leads[0].last_name, contact.nom);
+      assert.equal(response.result.leads[0].message, contact.message);
+    });
+  });
+}

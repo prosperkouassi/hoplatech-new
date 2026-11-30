@@ -11,6 +11,7 @@ import mysql from "mysql2/promise";
 const database = "hopla_rate_fixture";
 const databasePort = 43397;
 const fixtureCache = "node_modules/.cache/hopla-rate-test";
+const noBackslashMode = "NO_BACKSLASH_ESCAPES";
 
 async function listen(server) {
   server.listen(0, "127.0.0.1");
@@ -92,11 +93,12 @@ async function openDatabase() {
     if (addresses.length === 0 || addresses.some(({ address }) => !["127.0.0.1", "::1"].includes(address))) {
       throw new Error("Fixture localhost must resolve exclusively to loopback addresses.");
     }
-    db = await mysql.createConnection({
+    const connectionOptions = {
       host: "localhost", port: databasePort, user, password,
       connectTimeout: 3_000,
       ssl: { rejectUnauthorized: true, verifyIdentity: true, ca },
-    });
+    };
+    db = await mysql.createConnection(connectionOptions);
     const [[identity]] = await db.query({
       sql: "SELECT @@version version, @@datadir datadir, @@port port",
       timeout: 3_000,
@@ -126,7 +128,7 @@ async function openDatabase() {
       timeout: 5_000,
     });
     await db.query({ sql: await readFile("sql/001-create-rate-limits.sql", "utf8"), timeout: 5_000 });
-    return { db, user, password, ca };
+    return { db, user, password, ca, connectionOptions };
   } catch (error) {
     db?.destroy();
     const code = typeof error.code === "string" && /^[A-Z0-9_]+$/.test(error.code)
@@ -148,12 +150,18 @@ async function stopApp(app) {
   }
 }
 
-export async function startFixture({ proxy = "off", databaseUnavailable = false, appPort = 43398 } = {}) {
+async function setSqlMode(db, sqlMode) {
+  await db.execute({ sql: "SET GLOBAL sql_mode = ?", timeout: 5_000 }, [sqlMode]);
+}
+
+export async function startFixture({
+  proxy = "off", databaseUnavailable = false, appPort = 43398, noBackslashEscapes,
+} = {}) {
   if (!Number.isInteger(appPort) || appPort < 1024 || appPort > 65535) {
     throw new Error("Invalid fixture HTTP port.");
   }
   console.log("Fixture preflight: MariaDB 11.4, TLS, data-final");
-  const { db, user, password: dbPassword, ca } = await openDatabase();
+  const { db, user, password: dbPassword, ca, connectionOptions } = await openDatabase();
   const baseURL = `http://127.0.0.1:${appPort}`;
   const password = randomBytes(24).toString("base64url");
   const proxyToken = randomBytes(48).toString("base64url");
@@ -161,6 +169,7 @@ export async function startFixture({ proxy = "off", databaseUnavailable = false,
   let smtp;
   let app;
   let nonDatabase;
+  let originalSqlMode;
   let stopped = false;
 
   async function reset() {
@@ -176,13 +185,36 @@ export async function startFixture({ proxy = "off", databaseUnavailable = false,
     try {
       await stopApp(app);
     } finally {
-      db.destroy();
-      await smtp?.stop();
-      if (nonDatabase) await closeServer(nonDatabase);
+      try {
+        if (originalSqlMode !== undefined) await setSqlMode(db, originalSqlMode);
+      } finally {
+        db.destroy();
+        await smtp?.stop();
+        if (nonDatabase) await closeServer(nonDatabase);
+      }
     }
   }
 
   try {
+    if (noBackslashEscapes !== undefined) {
+      const [[global]] = await db.query({ sql: "SELECT @@global.sql_mode AS mode", timeout: 5_000 });
+      originalSqlMode = global.mode;
+      const modes = new Set(originalSqlMode.split(",").filter(Boolean));
+      if (noBackslashEscapes) modes.add(noBackslashMode);
+      else modes.delete(noBackslashMode);
+      await setSqlMode(db, [...modes].join(","));
+
+      // New application pool connections inherit the global server mode.
+      const probe = await mysql.createConnection(connectionOptions);
+      try {
+        const [[session]] = await probe.query({ sql: "SELECT @@session.sql_mode AS mode", timeout: 5_000 });
+        if (session.mode.split(",").includes(noBackslashMode) !== noBackslashEscapes) {
+          throw new Error("A new fixture connection did not inherit the requested SQL mode.");
+        }
+      } finally {
+        probe.destroy();
+      }
+    }
     // Keep the failed-database port bound to a service that cannot serve MySQL.
     if (databaseUnavailable) nonDatabase = createServer((socket) => socket.destroy());
     const dbPort = nonDatabase ? await listen(nonDatabase) : databasePort;
