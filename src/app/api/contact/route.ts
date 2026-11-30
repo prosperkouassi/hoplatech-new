@@ -2,58 +2,27 @@
 
 import { NextRequest, NextResponse } from "next/server";
 
-import mysql from "mysql2/promise";
+import type { ResultSetHeader } from "mysql2/promise";
 import nodemailer from "nodemailer";
 
-import { Ratelimit } from "@upstash/ratelimit";
-import { Redis } from "@upstash/redis";
+import { hasAllowedMutationOrigin, privateNoStore } from "@/lib/http-security";
+import { withMysqlConnection } from "@/lib/mysql";
+import { rateLimit, rateLimitHeaders } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
+
+const privateHeaders = { "Cache-Control": privateNoStore };
 
 /* =========================================================
    VARIABLES D'ENVIRONNEMENT
 ========================================================= */
 
-const requiredEnvVariables = [
-  "DB_HOST",
-  "DB_USER",
-  "DB_PASSWORD",
-  "DB_NAME",
-  "UPSTASH_REDIS_REST_URL",
-  "UPSTASH_REDIS_REST_TOKEN",
+const requiredSmtpVariables = [
   "SMTP_HOST",
   "SMTP_USER",
   "SMTP_PASSWORD",
   "CONTACT_NOTIFICATION_EMAIL",
 ] as const;
-
-for (const variable of requiredEnvVariables) {
-  if (!process.env[variable]) {
-    throw new Error(
-      `Variable d'environnement manquante : ${variable}`
-    );
-  }
-}
-
-/* =========================================================
-   MYSQL
-========================================================= */
-
-const pool = mysql.createPool({
-  host: process.env.DB_HOST,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
-  port: Number(process.env.DB_PORT ?? 3306),
-
-  waitForConnections: true,
-  connectionLimit: 5,
-  queueLimit: 0,
-
-  ssl: {
-    rejectUnauthorized: false,
-  },
-});
 
 /* =========================================================
    SMTP / NODEMAILER
@@ -70,23 +39,6 @@ const transporter = nodemailer.createTransport({
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASSWORD,
   },
-});
-
-/* =========================================================
-   UPSTASH / RATE LIMIT
-========================================================= */
-
-const redis = Redis.fromEnv();
-
-const ratelimit = new Ratelimit({
-  redis,
-
-  limiter: Ratelimit.slidingWindow(
-    5,
-    "10 m"
-  ),
-
-  prefix: "alteractweb:contact",
 });
 
 /* =========================================================
@@ -136,37 +88,6 @@ function escapeHtml(
     .replace(/'/g, "&#039;");
 }
 
-function getClientIp(
-  request: NextRequest
-): string {
-  const forwardedFor =
-    request.headers.get(
-      "x-forwarded-for"
-    );
-
-  if (forwardedFor) {
-    const firstIp =
-      forwardedFor
-        .split(",")[0]
-        ?.trim();
-
-    if (firstIp) {
-      return firstIp;
-    }
-  }
-
-  const realIp =
-    request.headers.get(
-      "x-real-ip"
-    );
-
-  if (realIp) {
-    return realIp.trim();
-  }
-
-  return "unknown";
-}
-
 /* =========================================================
    POST /api/contact
 ========================================================= */
@@ -174,6 +95,13 @@ function getClientIp(
 export async function POST(
   request: NextRequest
 ) {
+  if (!hasAllowedMutationOrigin(request)) {
+    return NextResponse.json(
+      { error: "Origine de la requête refusée." },
+      { status: 403, headers: privateHeaders }
+    );
+  }
+
   try {
     /* =====================================================
        LECTURE DU BODY
@@ -192,6 +120,7 @@ export async function POST(
         },
         {
           status: 400,
+          headers: privateHeaders,
         }
       );
     }
@@ -208,6 +137,7 @@ export async function POST(
         },
         {
           status: 400,
+          headers: privateHeaders,
         }
       );
     }
@@ -287,6 +217,7 @@ export async function POST(
         },
         {
           status: 201,
+          headers: privateHeaders,
         }
       );
     }
@@ -309,6 +240,7 @@ export async function POST(
         },
         {
           status: 400,
+          headers: privateHeaders,
         }
       );
     }
@@ -327,6 +259,7 @@ export async function POST(
         },
         {
           status: 400,
+          headers: privateHeaders,
         }
       );
     }
@@ -360,6 +293,7 @@ export async function POST(
         },
         {
           status: 400,
+          headers: privateHeaders,
         }
       );
     }
@@ -376,11 +310,17 @@ export async function POST(
      * pour une même adresse IP.
      */
 
-    const ip =
-      getClientIp(request);
+    const rateLimitResult = await rateLimit(request, "contact").catch(() => {
+      console.error("Limitation des demandes de contact indisponible.");
+      return null;
+    });
 
-    const rateLimitResult =
-      await ratelimit.limit(ip);
+    if (!rateLimitResult) {
+      return NextResponse.json(
+        { error: "Envoi temporairement indisponible. Veuillez réessayer." },
+        { status: 503, headers: privateHeaders }
+      );
+    }
 
     if (
       !rateLimitResult.success
@@ -393,22 +333,7 @@ export async function POST(
         {
           status: 429,
 
-          headers: {
-            "X-RateLimit-Limit":
-              String(
-                rateLimitResult.limit
-              ),
-
-            "X-RateLimit-Remaining":
-              String(
-                rateLimitResult.remaining
-              ),
-
-            "X-RateLimit-Reset":
-              String(
-                rateLimitResult.reset
-              ),
-          },
+          headers: { ...privateHeaders, ...rateLimitHeaders(rateLimitResult) },
         }
       );
     }
@@ -425,8 +350,8 @@ export async function POST(
      * perdre une demande commerciale.
      */
 
-    const [result] =
-      await pool.execute<mysql.ResultSetHeader>(
+    const [result] = await withMysqlConnection((connection) =>
+      connection.execute<ResultSetHeader>(
         `
         INSERT INTO hopla_leads
         (
@@ -455,7 +380,8 @@ export async function POST(
           solution || null,
           message,
         ]
-      );
+      )
+    );
 
     /* =====================================================
        NOTIFICATION EMAIL
@@ -472,19 +398,16 @@ export async function POST(
 
     let emailSent = false;
     let smtpStatus = "not_attempted";
-    let smtpMessageId: string | null = null;
 
     try {
-      console.log(
-        `Lead #${result.insertId} — vérification SMTP en cours...`
-      );
+      for (const variable of requiredSmtpVariables) {
+        if (!process.env[variable]) {
+          throw new Error(`Variable d'environnement manquante : ${variable}`);
+        }
+      }
 
       await transporter.verify();
       smtpStatus = "connected";
-
-      console.log(
-        `Lead #${result.insertId} — connexion SMTP vérifiée.`
-      );
 
       /*
        * Valeurs sécurisées pour le contenu HTML.
@@ -526,8 +449,7 @@ export async function POST(
       const safeMessage =
         escapeHtml(message);
 
-      const emailInfo =
-        await transporter.sendMail({
+      await transporter.sendMail({
         /*
          * L'expéditeur doit correspondre
          * au compte SMTP Hostinger.
@@ -886,18 +808,8 @@ Retrouvez également cette demande dans le back-office AlteractWeb.
 
       emailSent = true;
       smtpStatus = "sent";
-      smtpMessageId = emailInfo.messageId ?? null;
 
-      console.log(
-        `Notification email envoyée pour le lead #${result.insertId}`,
-        {
-          messageId: emailInfo.messageId,
-          accepted: emailInfo.accepted,
-          rejected: emailInfo.rejected,
-          response: emailInfo.response,
-        }
-      );
-    } catch (emailError) {
+    } catch {
       smtpStatus = "error";
       /*
        * L'enregistrement MySQL a déjà réussi.
@@ -905,10 +817,7 @@ Retrouvez également cette demande dans le back-office AlteractWeb.
        */
 
       console.error(
-        `Lead #${result.insertId} enregistré mais notification email non envoyée :`,
-        emailError instanceof Error
-          ? emailError.message
-          : "Erreur SMTP inconnue"
+        `Lead #${result.insertId} enregistré mais notification email non envoyée.`
       );
     }
 
@@ -919,46 +828,24 @@ Retrouvez également cette demande dans le back-office AlteractWeb.
     return NextResponse.json(
       {
         success: true,
-        id: result.insertId,
         email: {
           sent: emailSent,
           status: smtpStatus,
-          messageId: smtpMessageId,
           error: smtpStatus === "error" ? "Notification indisponible." : null,
         },
       },
       {
         status: 201,
 
-        headers: {
-          "X-RateLimit-Limit":
-            String(
-              rateLimitResult.limit
-            ),
-
-          "X-RateLimit-Remaining":
-            String(
-              rateLimitResult.remaining
-            ),
-
-          "X-RateLimit-Reset":
-            String(
-              rateLimitResult.reset
-            ),
-        },
+        headers: { ...privateHeaders, ...rateLimitHeaders(rateLimitResult) },
       }
     );
-  } catch (error) {
+  } catch {
     /* =====================================================
        ERREUR GLOBALE
     ===================================================== */
 
-    console.error(
-      "Erreur API contact:",
-      error instanceof Error
-        ? error.message
-        : "Erreur inconnue"
-    );
+    console.error("Erreur API contact.");
 
     return NextResponse.json(
       {
@@ -967,6 +854,7 @@ Retrouvez également cette demande dans le back-office AlteractWeb.
       },
       {
         status: 500,
+        headers: privateHeaders,
       }
     );
   }

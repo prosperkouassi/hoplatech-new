@@ -1,6 +1,7 @@
 // next.config.ts
 import type { NextConfig } from "next";
 import path from "path";
+import { privateNoStore } from "./src/lib/http-security";
 
 const isDevelopment = process.env.NODE_ENV === "development";
 
@@ -73,6 +74,10 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
+      ...["/admin", "/api/admin/auth", "/api/admin/leads", "/api/contact"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: privateNoStore }],
+      })),
       {
         source: "/videos/:path*",
         headers: [

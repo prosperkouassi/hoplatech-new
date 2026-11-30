@@ -1,44 +1,18 @@
 // src/app/api/admin/leads/route.ts
 
 import { NextRequest, NextResponse } from "next/server";
-import mysql from "mysql2/promise";
 
 import {
   ADMIN_COOKIE_NAME,
   isValidAdminSession,
 } from "@/lib/admin-session";
+import { privateNoStore } from "@/lib/http-security";
+import { withMysqlConnection } from "@/lib/mysql";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
-const requiredEnvVariables = [
-  "DB_HOST",
-  "DB_USER",
-  "DB_PASSWORD",
-  "DB_NAME",
-  "ADMIN_SESSION_SECRET",
-] as const;
-
-for (const variable of requiredEnvVariables) {
-  if (!process.env[variable]) {
-    throw new Error(`Variable d'environnement manquante : ${variable}`);
-  }
-}
-
-const pool = mysql.createPool({
-  host: process.env.DB_HOST,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
-  port: Number(process.env.DB_PORT ?? 3306),
-
-  waitForConnections: true,
-  connectionLimit: 5,
-  queueLimit: 0,
-
-  ssl: {
-    rejectUnauthorized: false,
-  },
-});
+const privateHeaders = { "Cache-Control": privateNoStore };
 
 export async function GET(request: NextRequest) {
   try {
@@ -55,15 +29,13 @@ export async function GET(request: NextRequest) {
         },
         {
           status: 401,
-          headers: {
-            "Cache-Control": "no-store, private",
-          },
+          headers: privateHeaders,
         }
       );
     }
 
-    const [rows] = await pool.execute(
-      `SELECT
+    const [rows] = await withMysqlConnection((connection) =>
+      connection.execute(`SELECT
         id,
         first_name,
         last_name,
@@ -77,7 +49,7 @@ export async function GET(request: NextRequest) {
         created_at
        FROM hopla_leads
        ORDER BY created_at DESC
-       LIMIT 100`
+       LIMIT 100`)
     );
 
     return NextResponse.json(
@@ -85,18 +57,11 @@ export async function GET(request: NextRequest) {
         leads: rows,
       },
       {
-        headers: {
-          "Cache-Control": "no-store, private",
-        },
+        headers: privateHeaders,
       }
     );
-  } catch (error) {
-    console.error(
-      "Erreur chargement leads:",
-      error instanceof Error
-        ? error.message
-        : "Erreur inconnue"
-    );
+  } catch {
+    console.error("Erreur chargement leads.");
 
     return NextResponse.json(
       {
@@ -104,9 +69,7 @@ export async function GET(request: NextRequest) {
       },
       {
         status: 500,
-        headers: {
-          "Cache-Control": "no-store, private",
-        },
+        headers: privateHeaders,
       }
     );
   }

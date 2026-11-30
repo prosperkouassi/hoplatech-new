@@ -1,8 +1,6 @@
 // src/app/api/admin/auth/route.ts
 
 import { NextRequest, NextResponse } from "next/server";
-import { Ratelimit } from "@upstash/ratelimit";
-import { Redis } from "@upstash/redis";
 
 import {
   ADMIN_COOKIE_NAME,
@@ -11,14 +9,17 @@ import {
   isValidAdminPassword,
   isValidAdminSession,
 } from "@/lib/admin-session";
+import { hasAllowedMutationOrigin, privateNoStore } from "@/lib/http-security";
+import { rateLimit, rateLimitHeaders } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const privateHeaders = { "Cache-Control": privateNoStore };
 
 const requiredEnvVariables = [
   "ADMIN_PASSWORD",
   "ADMIN_SESSION_SECRET",
-  "UPSTASH_REDIS_REST_URL",
-  "UPSTASH_REDIS_REST_TOKEN",
 ] as const;
 
 for (const variable of requiredEnvVariables) {
@@ -27,42 +28,29 @@ for (const variable of requiredEnvVariables) {
   }
 }
 
-const redis = Redis.fromEnv();
-
-const loginRateLimit = new Ratelimit({
-  redis,
-  limiter: Ratelimit.slidingWindow(5, "15 m"),
-  prefix: "alteractweb:admin-auth",
-});
-
-function getClientIp(request: NextRequest): string {
-  const forwardedFor = request.headers.get("x-forwarded-for");
-
-  if (forwardedFor) {
-    const firstIp = forwardedFor.split(",")[0]?.trim();
-
-    if (firstIp) {
-      return firstIp;
-    }
-  }
-
-  const realIp = request.headers.get("x-real-ip");
-
-  if (realIp) {
-    return realIp.trim();
-  }
-
-  return "unknown";
-}
-
 /**
  * Connexion admin
  */
 export async function POST(request: NextRequest) {
-  try {
-    const ip = getClientIp(request);
+  if (!hasAllowedMutationOrigin(request)) {
+    return NextResponse.json(
+      { error: "Origine de la requête refusée." },
+      { status: 403, headers: privateHeaders }
+    );
+  }
 
-    const rateLimitResult = await loginRateLimit.limit(ip);
+  try {
+    const rateLimitResult = await rateLimit(request, "admin").catch(() => {
+      console.error("Limitation des connexions administrateur indisponible.");
+      return null;
+    });
+
+    if (!rateLimitResult) {
+      return NextResponse.json(
+        { error: "Connexion temporairement indisponible. Veuillez réessayer." },
+        { status: 503, headers: privateHeaders }
+      );
+    }
 
     if (!rateLimitResult.success) {
       return NextResponse.json(
@@ -73,10 +61,8 @@ export async function POST(request: NextRequest) {
         {
           status: 429,
           headers: {
-            "Cache-Control": "no-store, private",
-            "X-RateLimit-Limit": String(rateLimitResult.limit),
-            "X-RateLimit-Remaining": String(rateLimitResult.remaining),
-            "X-RateLimit-Reset": String(rateLimitResult.reset),
+            ...privateHeaders,
+            ...rateLimitHeaders(rateLimitResult),
           },
         }
       );
@@ -91,9 +77,7 @@ export async function POST(request: NextRequest) {
         { error: "Requête invalide." },
         {
           status: 400,
-          headers: {
-            "Cache-Control": "no-store, private",
-          },
+          headers: privateHeaders,
         }
       );
     }
@@ -103,9 +87,7 @@ export async function POST(request: NextRequest) {
         { error: "Données invalides." },
         {
           status: 400,
-          headers: {
-            "Cache-Control": "no-store, private",
-          },
+          headers: privateHeaders,
         }
       );
     }
@@ -120,9 +102,7 @@ export async function POST(request: NextRequest) {
         { error: "Mot de passe requis." },
         {
           status: 400,
-          headers: {
-            "Cache-Control": "no-store, private",
-          },
+          headers: privateHeaders,
         }
       );
     }
@@ -133,10 +113,8 @@ export async function POST(request: NextRequest) {
         {
           status: 401,
           headers: {
-            "Cache-Control": "no-store, private",
-            "X-RateLimit-Limit": String(rateLimitResult.limit),
-            "X-RateLimit-Remaining": String(rateLimitResult.remaining),
-            "X-RateLimit-Reset": String(rateLimitResult.reset),
+            ...privateHeaders,
+            ...rateLimitHeaders(rateLimitResult),
           },
         }
       );
@@ -150,10 +128,8 @@ export async function POST(request: NextRequest) {
       },
       {
         headers: {
-          "Cache-Control": "no-store, private",
-          "X-RateLimit-Limit": String(rateLimitResult.limit),
-          "X-RateLimit-Remaining": String(rateLimitResult.remaining),
-          "X-RateLimit-Reset": String(rateLimitResult.reset),
+          ...privateHeaders,
+          ...rateLimitHeaders(rateLimitResult),
         },
       }
     );
@@ -169,19 +145,14 @@ export async function POST(request: NextRequest) {
     });
 
     return response;
-  } catch (error) {
-    console.error(
-      "Erreur authentification admin:",
-      error instanceof Error ? error.message : "Erreur inconnue"
-    );
+  } catch {
+    console.error("Erreur authentification admin.");
 
     return NextResponse.json(
       { error: "Une erreur est survenue." },
       {
         status: 500,
-        headers: {
-          "Cache-Control": "no-store, private",
-        },
+        headers: privateHeaders,
       }
     );
   }
@@ -201,9 +172,7 @@ export async function GET(request: NextRequest) {
         },
         {
           status: 401,
-          headers: {
-            "Cache-Control": "no-store, private",
-          },
+          headers: privateHeaders,
         }
       );
     }
@@ -213,16 +182,11 @@ export async function GET(request: NextRequest) {
         authenticated: true,
       },
       {
-        headers: {
-          "Cache-Control": "no-store, private",
-        },
+        headers: privateHeaders,
       }
     );
-  } catch (error) {
-    console.error(
-      "Erreur vérification session admin:",
-      error instanceof Error ? error.message : "Erreur inconnue"
-    );
+  } catch {
+    console.error("Erreur vérification session admin.");
 
     return NextResponse.json(
       {
@@ -230,9 +194,7 @@ export async function GET(request: NextRequest) {
       },
       {
         status: 500,
-        headers: {
-          "Cache-Control": "no-store, private",
-        },
+        headers: privateHeaders,
       }
     );
   }
@@ -241,15 +203,20 @@ export async function GET(request: NextRequest) {
 /**
  * Déconnexion
  */
-export async function DELETE() {
+export async function DELETE(request: NextRequest) {
+  if (!hasAllowedMutationOrigin(request)) {
+    return NextResponse.json(
+      { error: "Origine de la requête refusée." },
+      { status: 403, headers: privateHeaders }
+    );
+  }
+
   const response = NextResponse.json(
     {
       success: true,
     },
     {
-      headers: {
-        "Cache-Control": "no-store, private",
-      },
+      headers: privateHeaders,
     }
   );
 
