@@ -1,3 +1,5 @@
+import { realisations, realisationPath } from "@/data/realisations";
+
 const digitalServices = {
   "/solutions-digitales/site-web-hotel": "Site web Hôtel",
   "/solutions-digitales/site-web-restaurant": "Site web Restaurant",
@@ -14,6 +16,8 @@ const heroPages = {
   "/maintenance-site-web": "Maintenance de site web",
   "/gestion-web-deleguee": "Gestion web déléguée",
   "/a-propos": "À propos",
+  "/realisations": "Réalisations",
+  ...Object.fromEntries(realisations.map((project) => [realisationPath(project.slug), project.client])),
 };
 
 const pages: Record<string, string> = {

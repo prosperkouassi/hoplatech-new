@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { realisations, realisationPath } from "@/data/realisations";
 
 const siteUrl = "https://alteractweb.com";
 
@@ -115,6 +116,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+
+    // Portfolio digital
+    {
+      url: `${siteUrl}/realisations`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    ...realisations.map((project) => ({
+      url: `${siteUrl}${realisationPath(project.slug)}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
 
     // Informations légales
     {

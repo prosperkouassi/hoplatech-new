@@ -255,6 +255,7 @@ export default function Header() {
             </div>
           </div>
 
+          <Link href="/realisations" aria-current={pathname === "/realisations" || pathname.startsWith("/realisations/") ? "page" : undefined} className="text-sm font-medium text-gray-700 transition-colors hover:text-brand-primary dark:text-gray-300">Réalisations</Link>
           <Link href="/methode" className="text-sm font-medium text-gray-700 transition-colors hover:text-brand-primary dark:text-gray-300">Méthode</Link>
           <Link href="/a-propos" className="text-sm font-medium text-gray-700 transition-colors hover:text-brand-primary dark:text-gray-300">À propos</Link>
           <Link href="/contact" className="text-sm font-medium text-gray-700 transition-colors hover:text-brand-primary dark:text-gray-300">Contact</Link>
@@ -325,6 +326,7 @@ export default function Header() {
               )}
             </div>
 
+            <Link href="/realisations" onClick={closeMobileMenu} aria-current={pathname === "/realisations" || pathname.startsWith("/realisations/") ? "page" : undefined} className="rounded-lg px-3 py-3 text-base font-medium">Réalisations</Link>
             <Link href="/methode" onClick={closeMobileMenu} className="rounded-lg px-3 py-3 text-base font-medium">Méthode</Link>
             <Link href="/a-propos" onClick={closeMobileMenu} className="rounded-lg px-3 py-3 text-base font-medium">À propos</Link>
             <Link href="/contact" onClick={closeMobileMenu} className="rounded-lg px-3 py-3 text-base font-medium">Contact</Link>

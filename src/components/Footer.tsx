@@ -89,6 +89,10 @@ const navigationLinks = [
     href: "/solutions-digitales",
   },
   {
+    label: "Réalisations",
+    href: "/realisations",
+  },
+  {
     label: "Notre méthode",
     href: "/methode",
   },
